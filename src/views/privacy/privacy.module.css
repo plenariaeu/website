@@ -1,0 +1,19 @@
+/* The privacy notice. */
+.doc {
+  max-width: 46em;
+}
+.doc h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+.updated {
+  color: var(--muted);
+  font-size: var(--step--1);
+  margin-top: 8px;
+}
+.doc h2 {
+  font-size: var(--step-1);
+  margin-top: 28px;
+}
+.doc p {
+  margin-top: 8px;
+}

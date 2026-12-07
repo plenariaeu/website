@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.plenaria.eu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/"/>
+  </url>
+  <url>
+    <loc>https://www.plenaria.eu/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/"/>
+  </url>
+  <url>
+    <loc>https://www.plenaria.eu/ro/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/"/>
+  </url>
+  <url>
+    <loc>https://www.plenaria.eu/waitlist/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/waitlist/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/lista/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/lista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/waitlist/"/>
+  </url>
+  <url>
+    <loc>https://www.plenaria.eu/it/lista/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/waitlist/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/lista/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/lista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/waitlist/"/>
+  </url>
+  <url>
+    <loc>https://www.plenaria.eu/ro/lista/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/waitlist/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/lista/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/lista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/waitlist/"/>
+  </url>
+  <url>
+    <loc>https://www.plenaria.eu/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/privacy/"/>
+  </url>
+  <url>
+    <loc>https://www.plenaria.eu/it/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/privacy/"/>
+  </url>
+  <url>
+    <loc>https://www.plenaria.eu/ro/confidentialitate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.plenaria.eu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.plenaria.eu/it/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.plenaria.eu/ro/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plenaria.eu/privacy/"/>
+  </url>
+</urlset>

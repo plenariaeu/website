@@ -1,0 +1,49 @@
+/* The page for unknown URLs. */
+.notFound {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #14213d;
+  color: #b9c6dd;
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+.notFound main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 48px clamp(16px, 6vw, 72px);
+  max-width: 760px;
+}
+.notFound .logo {
+  height: 40px;
+  width: auto;
+  display: block;
+  align-self: flex-start;
+}
+.notFound h1 {
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  color: #f4f6fa;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: 12px 0 0;
+}
+.notFound h1 span {
+  color: #b9c6dd;
+}
+.notFound p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.notFound a {
+  color: #f4f6fa;
+}
+.notFound nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}

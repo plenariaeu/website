@@ -1,0 +1,27 @@
+/* Buttons: `btn` with `primary` or `ghost` (for the navy band). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.9375rem/1 var(--text);
+  padding: 13px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.primary {
+  background: var(--seat-yes);
+  color: #ffffff;
+}
+.primary:hover {
+  background: #2369bd;
+}
+.ghost {
+  color: var(--on-navy);
+  border-color: #3a4d75;
+  background: transparent;
+}
+.ghost:hover {
+  border-color: var(--on-navy-soft);
+}

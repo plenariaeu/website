@@ -1,0 +1,260 @@
+/* The interview form, and its header in the navy band (`ivh`). */
+.iv {
+  margin-top: 8px;
+  max-width: 640px;
+}
+.ivh .langs {
+  display: flex;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font-size: var(--step--1);
+}
+.ivh .langs a {
+  color: #d5deec;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ivh .langs a:hover {
+  color: var(--on-navy);
+}
+.ivh .langs span {
+  color: var(--on-navy);
+  font-weight: 600;
+}
+.ivh .perkTop {
+  color: var(--on-navy);
+  font-weight: 600;
+  font-size: var(--step-0);
+  line-height: 1.45;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--seat-yes);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 16px;
+  max-width: 36em;
+}
+.iv .step {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.iv [hidden] {
+  display: none !important;
+}
+.iv legend {
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--fg);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  text-wrap: balance;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.iv .hint {
+  color: var(--muted);
+  font-size: var(--step--1);
+  margin-top: -6px;
+}
+.iv .opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.iv .opt {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  color: var(--body);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.iv .opt:hover {
+  border-color: var(--seat-yes);
+}
+.iv .opt input {
+  margin: 3px 0 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--seat-yes);
+  flex: none;
+}
+.iv .opt:has(input:checked) {
+  border-color: var(--seat-yes);
+  box-shadow: inset 0 0 0 1px var(--seat-yes);
+  color: var(--fg);
+}
+.iv .sub {
+  font-weight: 600;
+  color: var(--fg);
+  font-size: 0.9375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.iv .sub .optl {
+  font-weight: 400;
+  color: var(--muted);
+}
+.iv .sub .opt {
+  font-weight: 400;
+}
+.iv input[type="text"],
+.iv input[type="email"],
+.iv input[type="tel"],
+.iv textarea,
+.iv select {
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  width: 100%;
+  min-width: 0;
+}
+.iv textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+.iv input:focus-visible,
+.iv textarea:focus-visible,
+.iv select:focus-visible,
+.iv .opt:has(input:focus-visible) {
+  outline: 2px solid var(--seat-yes);
+  outline-offset: 1px;
+}
+.iv .row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.iv .ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.iv .ages .opt {
+  padding: 9px 12px;
+}
+.iv .check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.9375rem;
+  color: var(--body);
+}
+.iv .check input {
+  margin: 4px 0 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--seat-yes);
+  flex: none;
+}
+.iv .nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  align-items: center;
+}
+.iv .nav .back {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--line);
+}
+.iv .nav .back:hover {
+  background: var(--surface);
+}
+.iv .nav .spacer {
+  flex: 1;
+}
+.iv .prog {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.iv .prog .lbl {
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+.iv .prog .bar {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--line);
+  overflow: hidden;
+}
+.iv .prog .bar i {
+  display: block;
+  height: 100%;
+  width: 10%;
+  background: var(--seat-yes);
+  transition: width 0.25s;
+}
+.iv .note {
+  color: var(--muted);
+  font-size: var(--step--1);
+  margin-top: 0;
+}
+.iv .perk {
+  background: var(--accent-soft);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+.iv .perk b {
+  color: var(--fg);
+}
+@media (max-width: 480px) {
+  .iv .row2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .ivh {
+    padding-block: 14px 18px;
+  }
+  .ivh .title {
+    font-size: 1.625rem;
+  }
+  .ivh .intro {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .ivh .perkTop {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    padding: 9px 12px;
+    margin-top: 12px;
+  }
+  .ivh .langs {
+    font-size: var(--step--1);
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  main:has(.iv) {
+    padding-top: 18px;
+  }
+  .iv .prog {
+    margin-bottom: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iv .prog .bar i {
+    transition: none;
+  }
+}

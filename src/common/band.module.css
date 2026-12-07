@@ -1,0 +1,18 @@
+/* The navy band at the top of every page but the materials and the 404. */
+.band {
+  background: var(--navy);
+  color: var(--on-navy-soft);
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  flex-wrap: wrap;
+}
+.logo {
+  display: block;
+  height: 38px;
+  width: auto;
+}

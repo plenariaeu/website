@@ -1,0 +1,46 @@
+# English moved from /en/ to the root, Italian from the root to /it/.
+/en              /                          301
+/en/             /                          301
+/en/waitlist     /waitlist/                 301
+/en/waitlist/    /waitlist/                 301
+/en/thanks       /thanks/                   301
+/en/thanks/      /thanks/                   301
+/en/privacy      /privacy/                  301
+/en/privacy/     /privacy/                  301
+/en/interview    /interview/                301
+/en/interview/   /interview/                301
+/en/interview/thanks   /interview/thanks/   301
+/en/interview/thanks/  /interview/thanks/   301
+/lista           /it/lista/                 301
+/lista/          /it/lista/                 301
+/lista-attesa    /it/lista/                 301
+/grazie          /it/grazie/                301
+/grazie/         /it/grazie/                301
+/intervista      /it/intervista/            301
+/intervista/     /it/intervista/            301
+/intervista/grazie   /it/intervista/grazie/ 301
+/intervista/grazie/  /it/intervista/grazie/ 301
+
+# Links shared with an invisible word joiner (U+2060) pasted after the slug.
+/ro/interviu%E2%81%A0    /ro/interviu/      301
+/ro/interviu%E2%81%A0/   /ro/interviu/      301
+/intervista%E2%81%A0     /it/intervista/    301
+/intervista%E2%81%A0/    /it/intervista/    301
+/en/interview%E2%81%A0   /interview/        301
+/en/interview%E2%81%A0/  /interview/        301
+/interview%E2%81%A0      /interview/        301
+/interview%E2%81%A0/     /interview/        301
+
+# Investor materials: older versions point to the current one.
+/materiali-k4r8/Plenaria_Pitch_deck_v4.0.pdf /materiali-k4r8/Plenaria_Pitch_deck_v5.2.pdf 302
+/materiali-k4r8/Plenaria_Pitch_deck_v4.0_EN.pdf /materiali-k4r8/Plenaria_Pitch_deck_v5.2_EN.pdf 302
+/materiali-k4r8/Plenaria_One-pager_v4.0.pdf /materiali-k4r8/Plenaria_One-pager_v5.2.pdf 302
+/materiali-k4r8/Plenaria_One-pager_v4.0_EN.pdf /materiali-k4r8/Plenaria_One-pager_v5.2_EN.pdf 302
+/materiali-k4r8/Plenaria_Pitch_deck_v5.0.pdf /materiali-k4r8/Plenaria_Pitch_deck_v5.2.pdf 302
+/materiali-k4r8/Plenaria_Pitch_deck_v5.0_EN.pdf /materiali-k4r8/Plenaria_Pitch_deck_v5.2_EN.pdf 302
+/materiali-k4r8/Plenaria_One-pager_v5.0.pdf /materiali-k4r8/Plenaria_One-pager_v5.2.pdf 302
+/materiali-k4r8/Plenaria_One-pager_v5.0_EN.pdf /materiali-k4r8/Plenaria_One-pager_v5.2_EN.pdf 302
+/materiali-k4r8/Plenaria_Pitch_deck_v5.1.pdf /materiali-k4r8/Plenaria_Pitch_deck_v5.2.pdf 302
+/materiali-k4r8/Plenaria_Pitch_deck_v5.1_EN.pdf /materiali-k4r8/Plenaria_Pitch_deck_v5.2_EN.pdf 302
+/materiali-k4r8/Plenaria_One-pager_v5.1.pdf /materiali-k4r8/Plenaria_One-pager_v5.2.pdf 302
+/materiali-k4r8/Plenaria_One-pager_v5.1_EN.pdf /materiali-k4r8/Plenaria_One-pager_v5.2_EN.pdf 302

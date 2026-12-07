@@ -1,0 +1,49 @@
+{
+  "name": "website",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "A new SSX app created with @inglorious/create-app",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "dev": "ssx dev",
+    "build": "ssx build",
+    "social-cards": "ssx cards",
+    "preview": "serve dist",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@inglorious/ssx": "^2.7.0",
+    "@inglorious/store": "^12.11.0",
+    "@inglorious/web": "^6.34.1",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.12.0",
+    "katex": "^0.19.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-texmath": "^1.0.0",
+    "mermaid": "^12.2.0"
+  },
+  "devDependencies": {
+    "@inglorious/eslint-config": "^1.2.2",
+    "@lit-labs/ssr": "^4.1.0",
+    "eslint": "^10.13.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.9.10",
+    "serve": "^14.2.6"
+  },
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">= 26"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,vue,ijs,its}": [
+      "eslint --fix --max-warnings=0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{json,md,css,scss,html,yml,yaml}": "prettier --write"
+  }
+}
