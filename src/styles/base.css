@@ -10,7 +10,6 @@
 @layer site, ui;
 
 @import "@inglorious/ui/base.css" layer(ui);
-@import "@inglorious/ui/themes/bootstrap.css" layer(ui);
 @import "@inglorious/ui/layout.css" layer(ui);
 @import "@inglorious/ui/button.css" layer(ui);
 @import "@inglorious/ui/card.css" layer(ui);

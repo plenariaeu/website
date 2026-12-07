@@ -1,5 +1,1 @@
-import { createHome, createHomeMetadata } from "@/views/home"
-
-export const Index = createHome("en")
-
-export const metadata = createHomeMetadata("en")
+export { Home as Index, homeMetadata as metadata } from "@/views/home"

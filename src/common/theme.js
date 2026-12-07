@@ -1,7 +1,7 @@
 import { Container } from "@inglorious/ui/container"
 
-/** The classes of every page root: the ui Bootstrap theme with Plenaria's tokens (see `styles/theme.css`). */
-export const THEME = "iw-theme-bootstrap iw-theme-plenaria"
+/** The class of every page root: the Plenaria ui theme (see `styles/theme.css`). */
+export const THEME = "iw-theme-plenaria"
 
 /**
  * The page column: a ui Container as wide as `--maxw`, with the page gutter.

@@ -1,7 +1,7 @@
 import { html } from "@inglorious/web"
 
 import { pageHead, socialMeta } from "@/common/head"
-import { LANGS, localizedHead, ROUTES } from "@/common/routes"
+import { LANGS, ROUTES } from "@/common/routes"
 import { SoloPage } from "@/common/solo-page"
 import { readSource, readSourceFromQuery } from "@/common/source"
 import { WaitlistForm, waitlistFormHandlers } from "@/common/waitlist-form"
@@ -41,63 +41,62 @@ const T = {
 /**
  * The waiting list on a page of its own, for links shared outside the site.
  * The `?da=` code of the link is sent with the form as its source.
- *
- * @param {"en" | "it" | "ro"} lang
+ * SSX publishes it in every language and sets `entity.locale`.
  */
-export function createWaitlist(lang) {
-  return {
-    ...waitlistFormHandlers,
+export const Waitlist = {
+  ...waitlistFormHandlers,
 
-    create(entity) {
-      entity.source = DEFAULT_SOURCE
-      entity.waitlist = {}
-    },
+  create(entity) {
+    entity.source = DEFAULT_SOURCE
+    entity.waitlist = {}
+  },
 
-    init(entity) {
-      entity.source = readSource() || DEFAULT_SOURCE
-    },
+  init(entity) {
+    entity.source = readSource() || DEFAULT_SOURCE
+  },
 
-    routeChange(entity, { route, query }) {
-      if (route !== entity.id) return
-      entity.source = readSourceFromQuery(query) || DEFAULT_SOURCE
-    },
+  routeChange(entity, { route, query }) {
+    if (route !== entity.id) return
+    entity.source = readSourceFromQuery(query) || DEFAULT_SOURCE
+  },
 
-    render(entity, api) {
-      const t = T[lang]
+  render(entity, api) {
+    const lang = entity.locale
+    const t = T[lang]
 
-      return SoloPage.render({
-        lang,
-        head: html`<h1>${t.heading}</h1>
-          <p>${t.intro}</p>`,
-        content: html`${WaitlistForm.render({
-            lang,
-            source: entity.source,
-            values: entity.waitlist,
-            onChange: (field) =>
-              api.notify(`#${entity.id}:waitlistFieldChange`, field),
-          })}
-          <p class=${SoloPage.styles.more}>
-            <a href=${ROUTES.home[lang]}>${t.more}</a>
-          </p>`,
-      })
-    },
-  }
+    return SoloPage.render({
+      lang,
+      head: html`<h1>${t.heading}</h1>
+        <p>${t.intro}</p>`,
+      content: html`${WaitlistForm.render({
+          lang,
+          source: entity.source,
+          values: entity.waitlist,
+          onChange: (field) =>
+            api.notify(`#${entity.id}:waitlistFieldChange`, field),
+        })}
+        <p class=${SoloPage.styles.more}>
+          <a href=${ROUTES.home[lang]}>${t.more}</a>
+        </p>`,
+    })
+  },
 }
 
-/** @param {"en" | "it" | "ro"} lang */
-export function createWaitlistMetadata(lang) {
+/** @param {{ locale: "en" | "it" | "ro" }} entity */
+export function waitlistMetadata(entity) {
+  const lang = entity.locale
   const { title, description } = T[lang]
-  const head = localizedHead("waitlist", lang)
+  const path = ROUTES.waitlist[lang]
 
   return {
     title,
     lang,
     meta: {
       description,
-      ...socialMeta({ title, description, path: head.path, lang }),
+      ...socialMeta({ title, description, path, lang }),
     },
     head: pageHead({
-      ...head,
+      path,
       ogAlternates: LANGS.filter((code) => code !== lang),
     }),
   }

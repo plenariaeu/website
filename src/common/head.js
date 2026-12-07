@@ -19,12 +19,11 @@ const ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 /**
  * The raw `<head>` content every page shares: icons and analytics, plus the canonical
- * URL and the language alternates when the page has them.
+ * URL when the page has one. SSX adds the language alternates and the script that
+ * moves the visitor to their language (`i18n` in `site.config.js`).
  *
  * @param {Object} [options]
  * @param {string} [options.path] - The canonical path, e.g. "/it/".
- * @param {Object<string, string>} [options.alternates] - Paths by language, e.g. `{ en: "/", it: "/it/" }`.
- * @param {string} [options.defaultPath] - The `x-default` alternate.
  * @param {boolean} [options.hasIcons=true] - Whether to link all the icons, or the SVG one only.
  * @param {string[]} [options.ogAlternates] - Languages of the alternate versions, for Open Graph.
  * @param {boolean} [options.hasOrganization=false] - Whether to describe Plenaria to search engines, see `ORGANIZATION_LD`.
@@ -32,8 +31,6 @@ const ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">
  */
 export function pageHead({
   path,
-  alternates = {},
-  defaultPath,
   hasIcons = true,
   ogAlternates = [],
   hasOrganization = false,
@@ -45,12 +42,6 @@ export function pageHead({
         `<meta property="og:locale:alternate" content="${OG_LOCALES[lang]}">`,
     ),
     path && `<link rel="canonical" href="${ORIGIN}${path}">`,
-    ...Object.entries(alternates).map(
-      ([lang, href]) =>
-        `<link rel="alternate" hreflang="${lang}" href="${ORIGIN}${href}">`,
-    ),
-    defaultPath &&
-      `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${defaultPath}">`,
     hasIcons
       ? ICONS
       : `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,

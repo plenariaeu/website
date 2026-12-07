@@ -1,8 +1,4 @@
-import {
-  createWaitlistThanks,
-  createWaitlistThanksMetadata,
+export {
+  waitlistThanksMetadata as metadata,
+  WaitlistThanks as Thanks,
 } from "@/views/waitlist-thanks"
-
-export const Thanks = createWaitlistThanks("en")
-
-export const metadata = createWaitlistThanksMetadata("en")

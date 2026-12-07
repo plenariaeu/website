@@ -4,7 +4,7 @@ import { Button } from "@inglorious/ui/button"
 import { html } from "@inglorious/web"
 
 import { pageHead } from "@/common/head"
-import { localizedHead, ROUTES } from "@/common/routes"
+import { ROUTES } from "@/common/routes"
 import { THEME } from "@/common/theme"
 
 import styles from "./materials.module.css"
@@ -92,78 +92,74 @@ const DOWNLOAD_ICON = html`<svg
 /**
  * Investor materials, at an unlisted URL. The PDFs live in `public/materials/`;
  * links to them skip the client router, as they are files, not pages.
- *
- * @param {"en" | "it" | "ro"} lang
+ * SSX publishes it in every language and sets `entity.locale`.
  */
-export function createMaterials(lang) {
-  return {
-    render() {
-      const t = TEXT[lang]
-      const info = [t.info.pitch, t.info.onePager]
+export const Materials = {
+  render(entity) {
+    const lang = entity.locale
+    const t = TEXT[lang]
+    const info = [t.info.pitch, t.info.onePager]
 
-      return html`<div class="${THEME} ${styles.materials}" lang=${lang}>
-        <header class=${styles.top}>
-          <div class=${styles.wrap}>
-            <a class=${styles.brand} href=${ROUTES.home[lang]}>Plenaria</a>
-            <h1>${t.heading}</h1>
-            <p>${t.intro}</p>
-          </div>
-        </header>
-        <main>
-          <div class=${styles.wrap}>
-            ${DOC_LANGS[lang].map(
-              (docLang) =>
-                html`<section>
-                  <h2>${t.sections[docLang]}</h2>
-                  <ul>
-                    ${FILES[docLang].map(
-                      ([name, file], i) =>
-                        html`<li>
-                          <div>
-                            <a
-                              class=${styles.title}
-                              href="${FOLDER}/${file}"
-                              data-external
-                              >${name}</a
-                            ><span class=${styles.meta}>${info[i]}</span>
-                          </div>
-                          ${Button.render({
-                            color: "primary",
-                            className: styles.btn,
-                            href: `${FOLDER}/${file}`,
-                            download: true,
-                            children: html`${DOWNLOAD_ICON}<span
-                                >${t.download}</span
-                              >`,
-                          })}
-                        </li>`,
-                    )}
-                  </ul>
-                </section>`,
-            )}
-            <p class=${styles.note}>
-              <strong>${t.onRequest}</strong> ${t.onRequestText}<br />
-              Gualtiero Alberto Grimaldi, Founder &amp; CEO ·
-              <a href="mailto:gualtiero@plenaria.eu">gualtiero@plenaria.eu</a> ·
-              +39 342 1803694 ·
-              <a href="https://www.plenaria.eu" data-external
-                >www.plenaria.eu</a
-              >
-            </p>
-          </div>
-        </main>
-      </div>`
-    },
-  }
+    return html`<div class="${THEME} ${styles.materials}" lang=${lang}>
+      <header class=${styles.top}>
+        <div class=${styles.wrap}>
+          <a class=${styles.brand} href=${ROUTES.home[lang]}>Plenaria</a>
+          <h1>${t.heading}</h1>
+          <p>${t.intro}</p>
+        </div>
+      </header>
+      <main>
+        <div class=${styles.wrap}>
+          ${DOC_LANGS[lang].map(
+            (docLang) =>
+              html`<section>
+                <h2>${t.sections[docLang]}</h2>
+                <ul>
+                  ${FILES[docLang].map(
+                    ([name, file], i) =>
+                      html`<li>
+                        <div>
+                          <a
+                            class=${styles.title}
+                            href="${FOLDER}/${file}"
+                            data-external
+                            >${name}</a
+                          ><span class=${styles.meta}>${info[i]}</span>
+                        </div>
+                        ${Button.render({
+                          color: "primary",
+                          className: styles.btn,
+                          href: `${FOLDER}/${file}`,
+                          download: true,
+                          children: html`${DOWNLOAD_ICON}<span
+                              >${t.download}</span
+                            >`,
+                        })}
+                      </li>`,
+                  )}
+                </ul>
+              </section>`,
+          )}
+          <p class=${styles.note}>
+            <strong>${t.onRequest}</strong> ${t.onRequestText}<br />
+            Gualtiero Alberto Grimaldi, Founder &amp; CEO ·
+            <a href="mailto:gualtiero@plenaria.eu">gualtiero@plenaria.eu</a> ·
+            +39 342 1803694 ·
+            <a href="https://www.plenaria.eu" data-external>www.plenaria.eu</a>
+          </p>
+        </div>
+      </main>
+    </div>`
+  },
 }
 
-/** @param {"en" | "it" | "ro"} lang */
-export const createMaterialsMetadata = (lang) => ({
+/** @param {{ locale: "en" | "it" | "ro" }} entity */
+export const materialsMetadata = ({ locale: lang }) => ({
   title: TEXT[lang].title,
   lang,
   meta: {
     robots: "noindex, nofollow",
     description: TEXT[lang].description,
   },
-  head: pageHead(localizedHead("materials", lang)),
+  head: pageHead({ path: ROUTES.materials[lang] }),
 })

@@ -1,5 +1,1 @@
-import { createPrototype, createPrototypeMetadata } from "@/views/prototype"
-
-export const Prototype = createPrototype("en")
-
-export const metadata = createPrototypeMetadata("en")
+export { prototypeMetadata as metadata, Prototype } from "@/views/prototype"

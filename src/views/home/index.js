@@ -1,9 +1,11 @@
 import "@/styles/base.css"
 import "./page.css"
 
+import { saveLocale } from "@inglorious/ssx/client"
+
 import { copyText } from "@/common/copy"
 import { pageHead, socialMeta } from "@/common/head"
-import { LANGS, localizedHead, ROUTES } from "@/common/routes"
+import { LANGS, ROUTES } from "@/common/routes"
 import { waitlistFormHandlers } from "@/common/waitlist-form"
 
 import { SEAT_COUNT } from "./hemicycle.js"
@@ -30,108 +32,105 @@ const prefersReducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
 
 /**
- * The home page, in English at `/`, in Italian at `/it/` and in Romanian at `/ro/`.
- * The EN/IT/RO switch changes language in place, as the page holds all three, and
- * moves the URL along.
- *
- * @param {"en" | "it" | "ro"} lang - The language the page is served in.
+ * The home page, in English at `/`, in Italian at `/it/` and in Romanian at `/ro/`:
+ * SSX sets `entity.locale`. The EN/IT/RO switch changes language in place, as the
+ * page holds all three, moves the URL along and remembers the choice.
  */
-export function createHome(lang) {
-  return {
-    ...template,
-    ...waitlistFormHandlers,
+export const Home = {
+  ...template,
+  ...waitlistFormHandlers,
 
-    create(entity) {
-      entity.lang = lang
-      entity.revealed = 0
-      entity.isClosed = false
-      entity.isCopied = false
-      entity.waitlist = {}
-    },
+  create(entity) {
+    entity.revealed = 0
+    entity.isClosed = false
+    entity.isCopied = false
+    entity.waitlist = {}
+  },
 
-    init(entity, payload, api) {
-      api.notify(`#${entity.id}:voteStart`)
-    },
+  init(entity, payload, api) {
+    api.notify(`#${entity.id}:voteStart`)
+  },
 
-    routeChange(entity, { route }, api) {
-      if (route !== entity.id) return
-      api.notify(`#${entity.id}:voteStart`)
-    },
+  routeChange(entity, { route }, api) {
+    if (route !== entity.id) return
+    api.notify(`#${entity.id}:voteStart`)
+  },
 
-    destroy(entity) {
-      clearTimers(entity.id)
-    },
+  destroy(entity) {
+    clearTimers(entity.id)
+  },
 
-    langChange(entity, newLang) {
-      entity.lang = newLang
-      history.replaceState(history.state, "", ROUTES.home[newLang])
-    },
+  langChange(entity, newLang) {
+    entity.locale = newLang
+    saveLocale(newLang)
+    history.replaceState(history.state, "", ROUTES.home[newLang])
+  },
 
-    voteStart(entity, payload, api) {
-      const { id } = entity
-      clearTimers(id)
-      entity.revealed = 0
-      entity.isClosed = false
+  voteStart(entity, payload, api) {
+    const { id } = entity
+    clearTimers(id)
+    entity.revealed = 0
+    entity.isClosed = false
 
-      if (prefersReducedMotion()) {
-        entity.revealed = SEAT_COUNT
-        entity.isClosed = true
-        return
-      }
+    if (prefersReducedMotion()) {
+      entity.revealed = SEAT_COUNT
+      entity.isClosed = true
+      return
+    }
 
-      for (let i = 0; i < SEAT_COUNT; i++) {
-        schedule(
-          id,
-          () => api.notify(`#${id}:seatReveal`),
-          VOTE_DELAY_MS + i * SEAT_DELAY_MS,
-        )
-      }
+    for (let i = 0; i < SEAT_COUNT; i++) {
       schedule(
         id,
-        () => api.notify(`#${id}:voteClose`),
-        VOTE_DELAY_MS + SEAT_COUNT * SEAT_DELAY_MS + RESULT_DELAY_MS,
+        () => api.notify(`#${id}:seatReveal`),
+        VOTE_DELAY_MS + i * SEAT_DELAY_MS,
       )
-    },
+    }
+    schedule(
+      id,
+      () => api.notify(`#${id}:voteClose`),
+      VOTE_DELAY_MS + SEAT_COUNT * SEAT_DELAY_MS + RESULT_DELAY_MS,
+    )
+  },
 
-    seatReveal(entity) {
-      entity.revealed++
-    },
+  seatReveal(entity) {
+    entity.revealed++
+  },
 
-    voteClose(entity) {
-      entity.isClosed = true
-    },
+  voteClose(entity) {
+    entity.isClosed = true
+  },
 
-    async emailCopy(entity, payload, api) {
-      const { id } = entity
-      if (await copyText(CONTACT_EMAIL)) {
-        api.notify(`#${id}:emailCopySuccess`)
-      } else {
-        selectEmail()
-      }
-    },
+  async emailCopy(entity, payload, api) {
+    const { id } = entity
+    if (await copyText(CONTACT_EMAIL)) {
+      api.notify(`#${id}:emailCopySuccess`)
+    } else {
+      selectEmail()
+    }
+  },
 
-    emailCopySuccess(entity, payload, api) {
-      entity.isCopied = true
-      const { id } = entity
-      setTimeout(() => api.notify(`#${id}:emailCopyReset`), COPY_FEEDBACK_MS)
-    },
+  emailCopySuccess(entity, payload, api) {
+    entity.isCopied = true
+    const { id } = entity
+    setTimeout(() => api.notify(`#${id}:emailCopyReset`), COPY_FEEDBACK_MS)
+  },
 
-    emailCopyReset(entity) {
-      entity.isCopied = false
-    },
+  emailCopyReset(entity) {
+    entity.isCopied = false
+  },
 
-    render(entity, api) {
-      const { id } = entity
-      return this.renderHome({
-        ...entity,
-        onLangChange: (newLang) => api.notify(`#${id}:langChange`, newLang),
-        onReplay: () => api.notify(`#${id}:voteStart`),
-        onCopy: () => api.notify(`#${id}:emailCopy`),
-        onWaitlistChange: (field) =>
-          api.notify(`#${id}:waitlistFieldChange`, field),
-      })
-    },
-  }
+  render(entity, api) {
+    const { id } = entity
+    return this.renderHome({
+      ...entity,
+      lang: entity.locale,
+      onLangChange: (newLang) => api.notify(`#${id}:langChange`, newLang),
+      onReplay: () => api.notify(`#${id}:voteStart`),
+      onCopy: () => api.notify(`#${id}:emailCopy`),
+      onWaitlistChange: (field) =>
+        api.notify(`#${id}:waitlistFieldChange`, field),
+    })
+  },
 }
 
 // Where the clipboard is out of reach, select the address so it can be copied by hand.
@@ -176,32 +175,26 @@ const META = {
 }
 
 /**
- * The home page metadata. Title and description follow the language switch;
- * canonical URL and alternates stay those of the page served.
+ * The home page metadata, in the page's language: title and description follow
+ * the language switch too.
  *
- * @param {"en" | "it" | "ro"} servedLang
+ * @param {{ locale?: "en" | "it" | "ro" }} [entity]
  */
-export function createHomeMetadata(servedLang) {
-  return (entity) => {
-    const lang = entity?.lang ?? servedLang
-    const { title, summary } = META[lang]
+export function homeMetadata(entity) {
+  const lang = entity?.locale ?? "en"
+  const { title, summary } = META[lang]
 
-    return {
-      title,
-      lang,
-      meta: {
-        description: summary,
-        ...socialMeta({
-          ...META[servedLang],
-          path: ROUTES.home[servedLang],
-          lang: servedLang,
-        }),
-      },
-      head: pageHead({
-        ...localizedHead("home", servedLang),
-        ogAlternates: LANGS.filter((code) => code !== servedLang),
-        hasOrganization: true,
-      }),
-    }
+  return {
+    title,
+    lang,
+    meta: {
+      description: summary,
+      ...socialMeta({ ...META[lang], path: ROUTES.home[lang], lang }),
+    },
+    head: pageHead({
+      path: ROUTES.home[lang],
+      ogAlternates: LANGS.filter((code) => code !== lang),
+      hasOrganization: true,
+    }),
   }
 }

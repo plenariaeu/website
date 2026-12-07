@@ -16,6 +16,7 @@
   --line: #d6deea;
   --accent: #1c5cab;
   --accent-soft: #e6eef9;
+  --error: #b8032b;
   --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --text: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --step--1: 0.8125rem;
@@ -43,6 +44,7 @@
     --line: #26334d;
     --accent: #7fb0ee;
     --accent-soft: #17243d;
+    --error: #ff9b99;
     color-scheme: dark;
   }
 }
@@ -61,5 +63,6 @@
   --line: #26334d;
   --accent: #7fb0ee;
   --accent-soft: #17243d;
+  --error: #ff9b99;
   color-scheme: dark;
 }

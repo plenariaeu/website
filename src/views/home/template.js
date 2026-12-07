@@ -1076,6 +1076,15 @@ export const template = {
                   >`,
               )}<a href=${WHATSAPP} target="_blank" rel="noopener">WhatsApp</a
               ><a href="tel:${PHONE}">${PHONE_LABEL}</a>
+              <span class=${styles.credit}
+                >${t("Made with", "Fatto con", "Realizat cu")}
+                <a
+                  href="https://inglorious.dev/ssx/"
+                  target="_blank"
+                  rel="noopener"
+                  >Inglorious SSX</a
+                ></span
+              >
             </nav>`,
         }),
       })}

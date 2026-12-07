@@ -58,84 +58,76 @@ const T = {
  * Where the interview lands: thanks, a link to pass the interview on and, for
  * respondents sent by a survey-exchange site (`#da=` in the URL), the code that
  * earns them their points there.
- *
- * @param {"en" | "it" | "ro"} lang
+ * SSX publishes it in every language and sets `entity.locale`.
  */
-export function createInterviewThanks(lang) {
-  const t = T[lang]
+export const InterviewThanks = {
+  ...copyHandlers,
 
-  return {
-    ...copyHandlers,
+  create(entity) {
+    entity.copiedKey = null
+    entity.partner = null
+  },
 
-    create(entity) {
-      entity.copiedKey = null
-      entity.partner = null
-    },
+  init(entity) {
+    const [, code] = /^#da=([A-Za-z0-9_-]{1,40})$/.exec(location.hash) ?? []
+    if (!code) return
+    history.replaceState(history.state, "", location.pathname + location.search)
+    entity.partner = code in PARTNERS ? code : null
+  },
 
-    init(entity) {
-      const [, code] = /^#da=([A-Za-z0-9_-]{1,40})$/.exec(location.hash) ?? []
-      if (!code) return
-      history.replaceState(
-        history.state,
-        "",
-        location.pathname + location.search,
-      )
-      entity.partner = code in PARTNERS ? code : null
-    },
+  async codeCopy(entity, payload, api) {
+    const { id, partner } = entity
+    if (await copyText(PARTNERS[partner].code)) {
+      api.notify(`#${id}:copySuccess`, "code")
+    }
+  },
 
-    async codeCopy(entity, payload, api) {
-      const { id, partner } = entity
-      if (await copyText(PARTNERS[partner].code)) {
-        api.notify(`#${id}:copySuccess`, "code")
-      }
-    },
+  async linkShare(entity, payload, api) {
+    const { id } = entity
+    if (await shareOrCopy(`https://${T[entity.locale].link}`)) {
+      api.notify(`#${id}:copySuccess`, "link")
+    }
+  },
 
-    async linkShare(entity, payload, api) {
-      const { id } = entity
-      if (await shareOrCopy(`https://${t.link}`)) {
-        api.notify(`#${id}:copySuccess`, "link")
-      }
-    },
+  render(entity, api) {
+    const { id, copiedKey, locale: lang } = entity
+    const t = T[lang]
+    const partner = PARTNERS[entity.partner]
 
-    render(entity, api) {
-      const { id, copiedKey } = entity
-      const partner = PARTNERS[entity.partner]
-
-      return SoloPage.render({
-        lang,
-        head: html`<h1>${t.heading}</h1>
-          <p>${t.intro}</p>`,
-        content: html`${
-            partner
-              ? SoloPage.renderShare({
-                  isCode: true,
-                  text: t.partner.split("{nome}").join(partner.name),
-                  value: partner.code,
-                  label: copiedKey === "code" ? t.copied : t.copyCode,
-                  onClick: () => api.notify(`#${id}:codeCopy`),
-                })
-              : ""
-          }
-          ${SoloPage.renderShare({
-            value: t.link,
-            label: copiedKey === "link" ? t.copied : t.copyLink,
-            onClick: () => api.notify(`#${id}:linkShare`),
-          })}
-          ${SoloPage.renderCta({
-            text: t.cta,
-            href: `${ROUTES.waitlist[lang]}?da=intervista`,
-            label: t.join,
-          })}
-          <p class=${SoloPage.styles.more}>
-            <a href=${ROUTES.home[lang]}>${t.back}</a>
-          </p>`,
-      })
-    },
-  }
+    return SoloPage.render({
+      lang,
+      head: html`<h1>${t.heading}</h1>
+        <p>${t.intro}</p>`,
+      content: html`${
+          partner
+            ? SoloPage.renderShare({
+                isCode: true,
+                text: t.partner.split("{nome}").join(partner.name),
+                value: partner.code,
+                label: copiedKey === "code" ? t.copied : t.copyCode,
+                onClick: () => api.notify(`#${id}:codeCopy`),
+              })
+            : ""
+        }
+        ${SoloPage.renderShare({
+          value: t.link,
+          label: copiedKey === "link" ? t.copied : t.copyLink,
+          onClick: () => api.notify(`#${id}:linkShare`),
+        })}
+        ${SoloPage.renderCta({
+          text: t.cta,
+          href: `${ROUTES.waitlist[lang]}?da=intervista`,
+          label: t.join,
+        })}
+        <p class=${SoloPage.styles.more}>
+          <a href=${ROUTES.home[lang]}>${t.back}</a>
+        </p>`,
+    })
+  },
 }
 
-/** @param {"en" | "it" | "ro"} lang */
-export const createInterviewThanksMetadata = (lang) => ({
+/** @param {{ locale: "en" | "it" | "ro" }} entity */
+export const interviewThanksMetadata = ({ locale: lang }) => ({
   title: T[lang].title,
   lang,
   meta: { robots: "noindex" },

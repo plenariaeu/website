@@ -1,5 +1,1 @@
-import { createPrivacy, createPrivacyMetadata } from "@/views/privacy"
-
-export const Privacy = createPrivacy("en")
-
-export const metadata = createPrivacyMetadata("en")
+export { privacyMetadata as metadata, Privacy } from "@/views/privacy"

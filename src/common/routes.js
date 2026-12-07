@@ -1,5 +1,6 @@
 // English is the default language, at the root; Italian and Romanian sit under
-// /it/ and /ro/, with the same slugs: only the prefix changes. Paths end with
+// /it/ and /ro/, with the same slugs: only the prefix changes. SSX generates each
+// page in every language (`i18n` in `site.config.js`); these are for links. Paths end with
 // the slash of the folder each page is published in, as the host serves them:
 // links don't go through a redirect, and the router matches them all the same.
 export const LANGS = ["en", "it", "ro"]
@@ -19,19 +20,4 @@ export const ROUTES = {
   interviewThanks: localize("/interview/thanks/"),
   materials: localize("/materials/"),
   prototype: localize("/prototype/"),
-}
-
-/**
- * Canonical and alternate paths of a page in every language.
- *
- * @param {keyof typeof ROUTES} page
- * @param {"en" | "it" | "ro"} lang
- */
-export function localizedHead(page, lang) {
-  const routes = ROUTES[page]
-  return {
-    path: routes[lang],
-    alternates: Object.fromEntries(LANGS.map((code) => [code, routes[code]])),
-    defaultPath: routes.en,
-  }
 }

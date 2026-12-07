@@ -46,51 +46,49 @@ const T = {
 
 /**
  * Where the waiting-list form lands: thanks, and a link to pass on.
- *
- * @param {"en" | "it" | "ro"} lang
+ * SSX publishes it in every language and sets `entity.locale`.
  */
-export function createWaitlistThanks(lang) {
-  const t = T[lang]
+export const WaitlistThanks = {
+  ...copyHandlers,
 
-  return {
-    ...copyHandlers,
+  create(entity) {
+    entity.copiedKey = null
+  },
 
-    create(entity) {
-      entity.copiedKey = null
-    },
+  async linkShare(entity, payload, api) {
+    const { id } = entity
+    if (await shareOrCopy(`https://${T[entity.locale].link}`)) {
+      api.notify(`#${id}:copySuccess`, "link")
+    }
+  },
 
-    async linkShare(entity, payload, api) {
-      const { id } = entity
-      if (await shareOrCopy(`https://${t.link}`)) {
-        api.notify(`#${id}:copySuccess`, "link")
-      }
-    },
+  render(entity, api) {
+    const lang = entity.locale
+    const t = T[lang]
 
-    render(entity, api) {
-      return SoloPage.render({
-        lang,
-        head: html`<h1>${t.heading}</h1>
-          <p>${t.intro}</p>`,
-        content: html`${SoloPage.renderShare({
-            value: t.link,
-            label: entity.copiedKey === "link" ? t.copied : t.copy,
-            onClick: () => api.notify(`#${entity.id}:linkShare`),
-          })}
-          ${SoloPage.renderCta({
-            text: t.cta,
-            href: ROUTES.interview[lang],
-            label: t.interview,
-          })}
-          <p class=${SoloPage.styles.more}>
-            <a href=${ROUTES.home[lang]}>${t.back}</a>
-          </p>`,
-      })
-    },
-  }
+    return SoloPage.render({
+      lang,
+      head: html`<h1>${t.heading}</h1>
+        <p>${t.intro}</p>`,
+      content: html`${SoloPage.renderShare({
+          value: t.link,
+          label: entity.copiedKey === "link" ? t.copied : t.copy,
+          onClick: () => api.notify(`#${entity.id}:linkShare`),
+        })}
+        ${SoloPage.renderCta({
+          text: t.cta,
+          href: ROUTES.interview[lang],
+          label: t.interview,
+        })}
+        <p class=${SoloPage.styles.more}>
+          <a href=${ROUTES.home[lang]}>${t.back}</a>
+        </p>`,
+    })
+  },
 }
 
-/** @param {"en" | "it" | "ro"} lang */
-export const createWaitlistThanksMetadata = (lang) => ({
+/** @param {{ locale: "en" | "it" | "ro" }} entity */
+export const waitlistThanksMetadata = ({ locale: lang }) => ({
   title: T[lang].title,
   lang,
   meta: { robots: "noindex" },

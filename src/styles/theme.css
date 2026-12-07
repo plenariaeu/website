@@ -1,48 +1,62 @@
 /*
- * The Plenaria theme for @inglorious/ui: the Bootstrap theme with Plenaria's
- * tokens (see tokens.css). Every page root carries both classes:
- * `iw-theme-bootstrap iw-theme-plenaria`.
+ * The Plenaria theme for @inglorious/ui, born from the Bootstrap theme and cut
+ * down to the components the site uses: Button, Card, Badge, Input, Select,
+ * Checkbox, RadioGroup and Progress (the layout ones need no theme). Every page
+ * root carries `iw-theme-plenaria`.
  *
- * The colours point to the site tokens, which switch with
+ * The colours point to the site tokens (see tokens.css), which switch with
  * `prefers-color-scheme` on their own, so the theme needs no dark variant.
+ * Roles other than primary keep the ui defaults, but for the error emphasis,
+ * which marks required fields.
  */
-.iw-theme-bootstrap.iw-theme-plenaria {
+.iw-theme-plenaria {
   color-scheme: inherit;
-  --iw-font-family-sans: var(--text);
-  font-family: var(--text);
   background-color: var(--bg);
   color: var(--body);
+  font-family: var(--text);
 
+  --iw-font-family-sans: var(--text);
+
+  /* Surfaces and text */
   --iw-color-bg: var(--bg);
   --iw-color-bg-secondary: var(--accent-soft);
-  --iw-color-bg-tertiary: var(--line);
   --iw-color-surface: var(--surface);
   --iw-color-surface-hover: var(--surface);
   --iw-color-surface-active: var(--accent-soft);
-
   --iw-color-text: var(--fg);
   --iw-color-text-secondary: var(--muted);
   --iw-color-text-muted: var(--muted);
-
   --iw-color-border: var(--line);
   --iw-color-border-focus: var(--seat-yes);
 
-  --iw-color-primary: var(--seat-yes);
-  --iw-color-primary-hover: #2369bd;
-  --iw-color-primary-active: #1f5ea9;
+  /* Roles */
+  /* Darker than --seat-yes, in both schemes, for white text at AA contrast (5.5:1). */
+  --iw-color-primary: #2369bd;
+  --iw-color-primary-hover: #1f5ea9;
+  --iw-color-primary-active: #1c5cab;
   --iw-color-primary-text: #ffffff;
   --iw-color-primary-emphasis: var(--accent);
+  --iw-color-error-emphasis: var(--error);
 
+  /* Shapes */
   --iw-radius-sm: 8px;
   --iw-radius-md: 10px;
   --iw-radius-lg: 12px;
   --iw-radius-xl: 14px;
 
+  /* Components */
   --iw-button-radius: var(--iw-radius-md);
+  --iw-button-shadow: none;
+  --iw-button-shadow-hover: none;
+
   --iw-input-bg: var(--bg);
   --iw-input-bg-hover: var(--bg);
   --iw-input-bg-focus: var(--bg);
   --iw-input-text: var(--fg);
+  --iw-input-text-placeholder: var(--muted);
+  --iw-input-border: var(--line);
+  --iw-input-border-hover: var(--line);
+  --iw-input-border-focus: var(--seat-yes);
   --iw-input-radius: var(--iw-radius-md);
   --iw-input-shadow-focus: 0 0 0 0.25rem
     color-mix(in srgb, var(--seat-yes) 25%, transparent);
@@ -50,26 +64,20 @@
   --iw-card-bg: var(--surface);
   --iw-card-border: var(--line);
   --iw-card-radius: var(--iw-radius-xl);
+  --iw-card-shadow: none;
+  --iw-card-shadow-hover: none;
 
-  --iw-badge-radius: 999px;
+  --iw-badge-radius: var(--iw-radius-full);
 
   --iw-progress-track-color: var(--line);
   --iw-progress-height: 5px;
   --iw-progress-radius: 5px;
-}
 
-.iw-theme-plenaria {
-  /* Buttons: Plenaria's are tighter and bolder than Bootstrap's. */
+  /* Buttons: tight and bold. */
   .iw-button {
     font: 600 0.9375rem/1 var(--text);
     padding: 13px 18px;
     white-space: normal;
-
-    &.iw-button-sm {
-      font-size: 0.875rem;
-      padding: 10px 12px;
-      border-radius: var(--iw-radius-sm);
-    }
 
     &.iw-button-xs {
       font-size: 0.75rem;
@@ -77,8 +85,29 @@
       padding: 7px 11px;
     }
 
+    &.iw-button-sm {
+      font-size: 0.875rem;
+      padding: 10px 12px;
+      border-radius: var(--iw-radius-sm);
+    }
+
     &.iw-button-lg {
       font-size: 1rem;
+    }
+
+    &.iw-button-shape-pill,
+    &.iw-button-shape-round {
+      border-radius: var(--iw-radius-full);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--seat-yes);
+      outline-offset: 3px;
+    }
+
+    &:disabled,
+    &.iw-button-disabled {
+      opacity: 0.65;
     }
 
     /* Default outline buttons: the accent on the surface, as links do. */
@@ -99,7 +128,7 @@
     }
   }
 
-  /* On the navy band. */
+  /* Buttons on the navy band. */
   .on-navy.iw-button {
     --iw-button-default-text: var(--on-navy);
     --iw-button-default-color: var(--on-navy);
@@ -116,9 +145,7 @@
     }
 
     &.iw-button-ghost {
-      text-decoration: none;
       color: var(--on-navy-soft);
-      border-radius: 999px;
 
       &:hover:not(:disabled) {
         color: var(--on-navy);
@@ -136,18 +163,38 @@
   /* Form fields */
   .iw-input,
   .iw-select {
+    gap: 0;
+
     .iw-input-label,
     .iw-select-label {
+      margin-bottom: 6px;
+      font-size: 0.9375rem;
       font-weight: 600;
       color: var(--fg);
-      font-size: 0.9375rem;
-      margin-bottom: 6px;
+    }
+
+    .iw-input-hint,
+    .iw-input-error-message,
+    .iw-select-hint,
+    .iw-select-error-message {
+      margin-top: 0.25rem;
+      font-size: 0.875em;
     }
 
     .iw-input-frame,
     .iw-select-frame {
       padding-inline: 12px;
     }
+
+    .iw-input-frame:has(.iw-input-control-error):focus-within,
+    .iw-select-frame:has(.iw-select-control-error):focus-within {
+      box-shadow: 0 0 0 0.25rem
+        color-mix(in srgb, var(--iw-color-error) 25%, transparent);
+    }
+  }
+
+  .iw-input .iw-input-frame .iw-input-control.iw-input-md {
+    height: calc(1.5em + 0.75rem);
   }
 
   .iw-checkbox,
@@ -155,8 +202,8 @@
     align-items: flex-start;
     gap: 10px;
     font-size: 0.9375rem;
-    color: var(--body);
     line-height: 1.5;
+    color: var(--body);
 
     .iw-checkbox-label {
       font-size: inherit;
@@ -165,19 +212,19 @@
 
     .iw-checkbox-input,
     .iw-radio {
-      margin-top: 3px;
+      flex: none;
       width: 18px;
       height: 18px;
-      flex: none;
+      margin-top: 3px;
     }
   }
 
-  /* Card options, as in the interview. */
+  /* Options drawn as cards, as in the interview. */
   .iw-checkbox-card,
   .iw-radio-group-card .iw-radio-option {
-    background: var(--surface);
-    border-radius: var(--iw-radius-lg);
     padding: 12px 14px;
+    border-radius: var(--iw-radius-lg);
+    background: var(--surface);
     line-height: 1.4;
 
     &:hover {
@@ -201,19 +248,19 @@
     gap: 8px;
   }
 
-  /* Cards: titles in the display face. */
-  .iw-card-title {
-    font-family: var(--display);
-    color: var(--fg);
-  }
-
   .iw-card-sunk {
     color: var(--fg);
   }
 
   .iw-badge {
     font-family: var(--text);
+    font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+
+    &:not(.iw-badge-shape-circle, .iw-badge-shape-square) {
+      min-height: 0;
+      padding: 0.35em 0.65em;
+    }
   }
 }
