@@ -22,11 +22,11 @@
       "wellKnownDigest": "sha256:8001b8a059357263ada4b0efe35441a9c44abc0e9066c9054a8acca388cdbf7e"
     },
     "ssx": {
-      "computedHash": "63e0ceea005b38f5fd2d471d4f7d768cc9568fd70e646055c566eabe49bdc31b",
+      "computedHash": "5e27475b0aa5b16c0b4a5c546fd9180f2fe3f993d93479720f616ab21677e371",
       "source": "inglorious.dev",
       "sourceType": "well-known",
       "sourceUrl": "https://inglorious.dev",
-      "wellKnownDigest": "sha256:4574cfe06aaf02b0366e13fb7efeb14bb5e1111e722fe629b6642a06d4f9ef5b"
+      "wellKnownDigest": "sha256:93b1bc219891b0752a3b786b0695144332299ec4d85d38adc9d5623eb8e191a0"
     },
     "store": {
       "computedHash": "0bef7d12dc65ff5f9b439569f0ad195f2fdd709611d8831e45bb48dd0d7e8733",
@@ -34,6 +34,27 @@
       "sourceType": "well-known",
       "sourceUrl": "https://inglorious.dev",
       "wellKnownDigest": "sha256:c5ef4bfda5d7c8b6a631c1b7b4178bdf6e58a004c446b112665c3e81468de7ae"
+    },
+    "ui": {
+      "computedHash": "059e73b14ff9e477b1601c519dc9c75b33edeb6824c9897f45f8986b9fee0533",
+      "source": "inglorious.dev",
+      "sourceType": "well-known",
+      "sourceUrl": "https://inglorious.dev",
+      "wellKnownDigest": "sha256:666fe5541d267682927eb92d67822caba615dbca101ec5ee2a347c37a037cf6a"
+    },
+    "ui-best-practices": {
+      "computedHash": "d1dcd1618faca13c2cd12653a74351c1d6e799380a5bcfd883bdbea7f24e4982",
+      "source": "inglorious.dev",
+      "sourceType": "well-known",
+      "sourceUrl": "https://inglorious.dev",
+      "wellKnownDigest": "sha256:0e1b83de2f3747f1114a93571e01a6d57e1ee099a85129f8b67400d077b4b9f3"
+    },
+    "utils": {
+      "computedHash": "3ce62bb5765bee8cb433c96093e0b19bc92c0e201815ae759366ee6054415fd4",
+      "source": "inglorious.dev",
+      "sourceType": "well-known",
+      "sourceUrl": "https://inglorious.dev",
+      "wellKnownDigest": "sha256:52afaff8beea00874e823313f8193bad9d7c2befa81ef887a55862feed72c345"
     },
     "web": {
       "computedHash": "aa5a436c5c1766a80b590f393045e87313578f205496eba3ab3200866e6afef8",

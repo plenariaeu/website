@@ -1,6 +1,5 @@
 import { html } from "@inglorious/web"
 
-import button from "@/common/button.module.css"
 import { copyHandlers, shareOrCopy } from "@/common/copy"
 import { pageHead } from "@/common/head"
 import { ROUTES } from "@/common/routes"
@@ -68,29 +67,23 @@ export function createWaitlistThanks(lang) {
     },
 
     render(entity, api) {
-      const solo = SoloPage.styles
       return SoloPage.render({
         lang,
         head: html`<h1>${t.heading}</h1>
           <p>${t.intro}</p>`,
-        content: html`<div class=${solo.share}>
-            <code>${t.link}</code
-            ><button
-              type="button"
-              @click=${() => api.notify(`#${entity.id}:linkShare`)}
-            >
-              ${entity.copiedKey === "link" ? t.copied : t.copy}
-            </button>
-          </div>
-          <div class=${solo.cta}>
-            <p>${t.cta}</p>
-            <a
-              class="${button.btn} ${button.primary}"
-              href=${ROUTES.interview[lang]}
-              >${t.interview}</a
-            >
-          </div>
-          <p class=${solo.more}><a href=${ROUTES.home[lang]}>${t.back}</a></p>`,
+        content: html`${SoloPage.renderShare({
+            value: t.link,
+            label: entity.copiedKey === "link" ? t.copied : t.copy,
+            onClick: () => api.notify(`#${entity.id}:linkShare`),
+          })}
+          ${SoloPage.renderCta({
+            text: t.cta,
+            href: ROUTES.interview[lang],
+            label: t.interview,
+          })}
+          <p class=${SoloPage.styles.more}>
+            <a href=${ROUTES.home[lang]}>${t.back}</a>
+          </p>`,
       })
     },
   }

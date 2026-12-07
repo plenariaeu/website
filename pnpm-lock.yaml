@@ -213,6 +213,9 @@ importers:
       "@inglorious/store":
         specifier: ^12.11.0
         version: 12.11.0(@inglorious/utils@5.13.0)
+      "@inglorious/ui":
+        specifier: ^9.22.2
+        version: 9.22.2(@inglorious/store@12.11.0(@inglorious/utils@5.13.0))(@inglorious/utils@5.13.0)(@inglorious/web@6.34.1(@inglorious/store@12.11.0(@inglorious/utils@5.13.0)))
       "@inglorious/web":
         specifier: ^6.34.1
         version: 6.34.1(@inglorious/store@12.11.0(@inglorious/utils@5.13.0))
@@ -712,6 +715,17 @@ packages:
     engines: { node: ">= 26" }
     peerDependencies:
       "@inglorious/utils": ^5.13.0
+
+  "@inglorious/ui@9.22.2":
+    resolution:
+      {
+        integrity: sha512-ee1qNdj6c7oNDZg6tbaJLiP9ikQdMZoyG+jt2KcRpyeWxmzGMGDbJgHoYKUCXcgO5ZV2heazslMy0fpeqqnDng==,
+      }
+    engines: { node: ">= 26" }
+    peerDependencies:
+      "@inglorious/store": ^12.9.6
+      "@inglorious/utils": ^5.11.0
+      "@inglorious/web": ^6.34.0
 
   "@inglorious/utils@5.13.0":
     resolution:
@@ -3602,6 +3616,12 @@ snapshots:
     dependencies:
       "@inglorious/utils": 5.13.0
       mutative: 2.0.2
+
+  "@inglorious/ui@9.22.2(@inglorious/store@12.11.0(@inglorious/utils@5.13.0))(@inglorious/utils@5.13.0)(@inglorious/web@6.34.1(@inglorious/store@12.11.0(@inglorious/utils@5.13.0)))":
+    dependencies:
+      "@inglorious/store": 12.11.0(@inglorious/utils@5.13.0)
+      "@inglorious/utils": 5.13.0
+      "@inglorious/web": 6.34.1(@inglorious/store@12.11.0(@inglorious/utils@5.13.0))
 
   "@inglorious/utils@5.13.0": {}
 

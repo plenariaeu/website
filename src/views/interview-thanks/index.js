@@ -1,6 +1,5 @@
 import { html } from "@inglorious/web"
 
-import button from "@/common/button.module.css"
 import { copyHandlers, copyText, shareOrCopy } from "@/common/copy"
 import { pageHead } from "@/common/head"
 import { ROUTES } from "@/common/routes"
@@ -99,7 +98,6 @@ export function createInterviewThanks(lang) {
     },
 
     render(entity, api) {
-      const solo = SoloPage.styles
       const { id, copiedKey } = entity
       const partner = PARTNERS[entity.partner]
 
@@ -109,36 +107,28 @@ export function createInterviewThanks(lang) {
           <p>${t.intro}</p>`,
         content: html`${
             partner
-              ? html`<div class="${solo.share} ${solo.code}">
-                  <p>${t.partner.split("{nome}").join(partner.name)}</p>
-                  <code>${partner.code}</code
-                  ><button
-                    type="button"
-                    @click=${() => api.notify(`#${id}:codeCopy`)}
-                  >
-                    ${copiedKey === "code" ? t.copied : t.copyCode}
-                  </button>
-                </div>`
+              ? SoloPage.renderShare({
+                  isCode: true,
+                  text: t.partner.split("{nome}").join(partner.name),
+                  value: partner.code,
+                  label: copiedKey === "code" ? t.copied : t.copyCode,
+                  onClick: () => api.notify(`#${id}:codeCopy`),
+                })
               : ""
           }
-          <div class=${solo.share}>
-            <code>${t.link}</code
-            ><button
-              type="button"
-              @click=${() => api.notify(`#${id}:linkShare`)}
-            >
-              ${copiedKey === "link" ? t.copied : t.copyLink}
-            </button>
-          </div>
-          <div class=${solo.cta}>
-            <p>${t.cta}</p>
-            <a
-              class="${button.btn} ${button.primary}"
-              href="${ROUTES.waitlist[lang]}?da=intervista"
-              >${t.join}</a
-            >
-          </div>
-          <p class=${solo.more}><a href=${ROUTES.home[lang]}>${t.back}</a></p>`,
+          ${SoloPage.renderShare({
+            value: t.link,
+            label: copiedKey === "link" ? t.copied : t.copyLink,
+            onClick: () => api.notify(`#${id}:linkShare`),
+          })}
+          ${SoloPage.renderCta({
+            text: t.cta,
+            href: `${ROUTES.waitlist[lang]}?da=intervista`,
+            label: t.join,
+          })}
+          <p class=${SoloPage.styles.more}>
+            <a href=${ROUTES.home[lang]}>${t.back}</a>
+          </p>`,
       })
     },
   }

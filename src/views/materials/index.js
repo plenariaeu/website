@@ -1,9 +1,11 @@
 import "@/styles/base.css"
 
+import { Button } from "@inglorious/ui/button"
 import { html } from "@inglorious/web"
 
 import { pageHead } from "@/common/head"
 import { localizedHead, ROUTES } from "@/common/routes"
+import { THEME } from "@/common/theme"
 
 import styles from "./materials.module.css"
 
@@ -99,7 +101,7 @@ export function createMaterials(lang) {
       const t = TEXT[lang]
       const info = [t.info.pitch, t.info.onePager]
 
-      return html`<div class=${styles.materials} lang=${lang}>
+      return html`<div class="${THEME} ${styles.materials}" lang=${lang}>
         <header class=${styles.top}>
           <div class=${styles.wrap}>
             <a class=${styles.brand} href=${ROUTES.home[lang]}>Plenaria</a>
@@ -125,12 +127,15 @@ export function createMaterials(lang) {
                               >${name}</a
                             ><span class=${styles.meta}>${info[i]}</span>
                           </div>
-                          <a
-                            class=${styles.btn}
-                            href="${FOLDER}/${file}"
-                            download
-                            >${DOWNLOAD_ICON}<span>${t.download}</span></a
-                          >
+                          ${Button.render({
+                            color: "primary",
+                            className: styles.btn,
+                            href: `${FOLDER}/${file}`,
+                            download: true,
+                            children: html`${DOWNLOAD_ICON}<span
+                                >${t.download}</span
+                              >`,
+                          })}
                         </li>`,
                     )}
                   </ul>

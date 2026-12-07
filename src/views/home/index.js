@@ -4,6 +4,7 @@ import "./page.css"
 import { copyText } from "@/common/copy"
 import { pageHead, socialMeta } from "@/common/head"
 import { LANGS, localizedHead, ROUTES } from "@/common/routes"
+import { waitlistFormHandlers } from "@/common/waitlist-form"
 
 import { SEAT_COUNT } from "./hemicycle.js"
 import { CONTACT_EMAIL, template } from "./template.js"
@@ -38,12 +39,14 @@ const prefersReducedMotion = () =>
 export function createHome(lang) {
   return {
     ...template,
+    ...waitlistFormHandlers,
 
     create(entity) {
       entity.lang = lang
       entity.revealed = 0
       entity.isClosed = false
       entity.isCopied = false
+      entity.waitlist = {}
     },
 
     init(entity, payload, api) {
@@ -124,6 +127,8 @@ export function createHome(lang) {
         onLangChange: (newLang) => api.notify(`#${id}:langChange`, newLang),
         onReplay: () => api.notify(`#${id}:voteStart`),
         onCopy: () => api.notify(`#${id}:emailCopy`),
+        onWaitlistChange: (field) =>
+          api.notify(`#${id}:waitlistFieldChange`, field),
       })
     },
   }

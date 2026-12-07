@@ -37,16 +37,9 @@
 .more {
   margin-top: 22px;
 }
+/* The cards of `renderShare` and `renderCta`. */
 .share {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
   margin-top: 4px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 16px;
   max-width: 560px;
 }
 .share code {
@@ -55,44 +48,24 @@
   flex: 1;
   min-width: 12em;
 }
-.share button {
-  font: 600 0.9375rem/1 var(--text);
-  color: var(--accent);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 9px 12px;
-  cursor: pointer;
-}
 .cta {
   margin-top: 24px;
   max-width: 560px;
-  background: var(--accent-soft);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: flex-start;
 }
 .cta p {
   color: var(--fg);
   font-size: var(--step-0);
 }
 .share.code {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
   margin-bottom: 18px;
   border-left: 3px solid var(--accent);
 }
 .share.code p {
   color: var(--fg);
   font-size: var(--step-0);
-  margin: 0;
 }
 .share.code code {
   font-size: 1.125rem;
   letter-spacing: 0.04em;
+  flex: none;
 }

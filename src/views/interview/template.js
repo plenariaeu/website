@@ -1,6 +1,12 @@
+import { Button } from "@inglorious/ui/button"
+import { Checkbox } from "@inglorious/ui/checkbox"
+import { Flex } from "@inglorious/ui/flex"
+import { Input } from "@inglorious/ui/input"
+import { Progress } from "@inglorious/ui/progress"
+import { RadioGroup } from "@inglorious/ui/radio-group"
+import { Select } from "@inglorious/ui/select"
 import { html, nothing } from "@inglorious/web"
 
-import button from "@/common/button.module.css"
 import { CHOOSE, getCountries } from "@/common/countries"
 import { ROUTES } from "@/common/routes"
 
@@ -11,6 +17,9 @@ import { LANGUAGES, TEXT } from "./text.js"
 // Email and phone fields autocomplete and bring up the matching keyboard.
 const CONTACT_TYPES = new Set(["email", "tel"])
 const PERCENT = 100
+
+/** An id from a field name, without the `[]` of the multiple ones. */
+const toId = (...parts) => parts.join("-").replace(/\[\]/g, "")
 
 export const template = {
   render(props) {
@@ -24,13 +33,16 @@ export const template = {
    * @param {string} props.source - The `?da=` code, or `sito`.
    * @param {string} props.search - The query string, passed on to the other languages.
    * @param {boolean} props.isSending
+   * @param {Object<string, string | string[] | boolean>} props.answers - The answers, by field name.
+   * @param {(answer: { name: string, value: string | boolean, isMultiple?: boolean }) => void} props.onAnswer
    * @param {() => void} props.onBack
    * @param {() => void} props.onNext
    * @param {(event: KeyboardEvent) => void} props.onKeyDown
    * @param {(event: SubmitEvent) => void} props.onSubmit
    */
   renderInterview(props) {
-    const { lang, step, source, isSending } = props
+    const { lang, step, source, isSending, answers, onAnswer } = props
+    const ctx = { lang, answers, onAnswer }
     const t = TEXT[lang]
     const isLast = step === LAST_STEP
     const progress = t.progress
@@ -59,46 +71,44 @@ export const template = {
       </p>
       <div class=${styles.prog}>
         <span class=${styles.lbl}>${progress}</span>
-        <div class=${styles.bar}>
-          <i
-            style="width: ${(screenNumber(step) / STEPS.length) * PERCENT}%"
-          ></i>
-        </div>
+        ${Progress.render({
+          color: "primary",
+          value: (screenNumber(step) / STEPS.length) * PERCENT,
+          ariaLabel: progress,
+        })}
       </div>
       ${STEPS.map(
         (screen, i) =>
           html`<fieldset class=${styles.step} ?hidden=${i !== step}>
             <legend>${screen.legend[lang]}</legend>
-            ${screen.blocks.map((block) => this.renderBlock(block, lang))}
+            ${screen.blocks.map((block) => this.renderBlock(block, ctx))}
           </fieldset>`,
       )}
-      <div class=${styles.nav}>
-        <button
-          type="button"
-          class="${button.btn} ${button.ghost} ${styles.back}"
-          ?hidden=${step === FIRST_STEP}
-          @click=${props.onBack}
-        >
-          ${t.back}
-        </button>
-        <span class=${styles.spacer}></span>
-        <button
-          type="button"
-          class="${button.btn} ${button.primary}"
-          ?hidden=${isLast}
-          @click=${props.onNext}
-        >
-          ${t.next}
-        </button>
-        <button
-          type="submit"
-          class="${button.btn} ${button.primary}"
-          ?hidden=${!isLast}
-          ?disabled=${isSending}
-        >
-          ${t.send}
-        </button>
-      </div>
+      ${Flex.render({
+        className: styles.nav,
+        align: "center",
+        gap: "sm",
+        children: html`${Button.render({
+            variant: "outline",
+            hidden: step === FIRST_STEP,
+            onClick: props.onBack,
+            children: t.back,
+          })}
+          <span class=${styles.spacer}></span>
+          ${Button.render({
+            color: "primary",
+            hidden: isLast,
+            onClick: props.onNext,
+            children: t.next,
+          })}
+          ${Button.render({
+            color: "primary",
+            buttonType: "submit",
+            hidden: !isLast,
+            isDisabled: isSending,
+            children: t.send,
+          })}`,
+      })}
     </form>`
   },
 
@@ -119,39 +129,49 @@ export const template = {
       </p>`
   },
 
-  renderBlock(block, lang) {
+  renderBlock(block, ctx) {
+    const { lang, answers, onAnswer } = ctx
+
     switch (block.kind) {
       case "hint":
         return html`<p class=${styles.hint}>${block.text[lang]}</p>`
       case "options":
-        return html`<div class=${styles.opts}>
-          ${this.renderOptions(block, lang)}
-        </div>`
-      case "field":
-        return html`<label class=${styles.sub}
-          >${block.label[lang]} ${this.renderNote(block, lang)}<input
-            type=${block.type}
-            name=${block.name}
-            placeholder=${block.placeholder?.[lang] ?? nothing}
-            autocomplete=${CONTACT_TYPES.has(block.type) ? block.type : nothing}
-            inputmode=${CONTACT_TYPES.has(block.type) ? block.type : nothing}
-        /></label>`
+        return this.renderOptions(block, ctx)
+      case "field": {
+        const isContact = CONTACT_TYPES.has(block.type)
+        return Input.render({
+          id: toId(block.name),
+          name: block.name,
+          inputType: block.type,
+          label: html`${block.label[lang]} ${this.renderNote(block, lang)}`,
+          placeholder: block.placeholder?.[lang] ?? "",
+          value: answers[block.name] ?? "",
+          isFullWidth: true,
+          autocomplete: isContact ? block.type : undefined,
+          inputmode: isContact ? block.type : undefined,
+          onChange: (value) => onAnswer({ name: block.name, value }),
+        })
+      }
       case "select":
-        return html`<label class=${styles.sub}
-          >${block.label[lang]}<select name=${block.name}>
-            ${this.renderSelectOptions(block, lang)}
-          </select></label
-        >`
+        return Select.render({
+          id: toId(block.name),
+          name: block.name,
+          label: block.label[lang],
+          value: answers[block.name] ?? "",
+          options: this.getSelectOptions(block, lang),
+          isFullWidth: true,
+          onChange: (value) => onAnswer({ name: block.name, value }),
+        })
       case "group":
         return html`<div class=${styles.sub}>
           ${block.label[lang]} ${this.renderNote(block, lang)}
           <div class=${styles[block.layout]}>
-            ${this.renderOptions(block, lang)}
+            ${this.renderOptions(block, ctx)}
           </div>
         </div>`
       case "row":
         return html`<div class=${styles.row2}>
-          ${block.blocks.map((child) => this.renderBlock(child, lang))}
+          ${block.blocks.map((child) => this.renderBlock(child, ctx))}
         </div>`
       case "perk":
         return html`<p class=${styles.perk}>
@@ -161,12 +181,16 @@ export const template = {
         return html`<p class=${styles.note}>${block.text[lang]}</p>`
       case "consent": {
         const { before, href, link, after } = block.text[lang]
-        return html`<label class=${styles.check}
-          ><input type="checkbox" name="consenso" value="sì" required /><span
-            >${before}<a href=${href} target="_blank" rel="noopener">${link}</a
-            >${after}</span
-          ></label
-        >`
+        return Checkbox.render({
+          name: "consenso",
+          value: "sì",
+          label: html`${before}<a href=${href} target="_blank" rel="noopener"
+              >${link}</a
+            >${after}`,
+          isChecked: !!answers.consenso,
+          isRequired: true,
+          onChange: (value) => onAnswer({ name: "consenso", value }),
+        })
       }
     }
   },
@@ -177,24 +201,43 @@ export const template = {
       : nothing
   },
 
-  renderOptions({ input, name, options }, lang) {
-    return options.map(
-      ({ value, label }) =>
-        html`<label class=${styles.opt}
-          ><input type=${input} name=${name} value=${value} /><span
-            >${label[lang]}</span
-          ></label
-        >`,
-    )
+  // Radios are a ui RadioGroup; checkboxes, which allow several answers, a
+  // column of ui Checkboxes. Both are drawn as cards.
+  renderOptions({ input, name, options }, { lang, answers, onAnswer }) {
+    if (input === "radio") {
+      return RadioGroup.render({
+        name,
+        variant: "card",
+        value: answers[name],
+        options: options.map(({ value, label }) => ({
+          value,
+          label: label[lang],
+        })),
+        onChange: (value) => onAnswer({ name, value }),
+      })
+    }
+
+    const checked = answers[name] ?? []
+    return Flex.render({
+      direction: "column",
+      gap: "sm",
+      children: options.map(({ value, label }) =>
+        Checkbox.render({
+          id: toId(name, value),
+          name,
+          value,
+          variant: "card",
+          label: label[lang],
+          isChecked: checked.includes(value),
+          onChange: () => onAnswer({ name, value, isMultiple: true }),
+        }),
+      ),
+    })
   },
 
-  renderSelectOptions(block, lang) {
-    const options = block.countries
+  getSelectOptions(block, lang) {
+    return block.countries
       ? [{ value: "", label: CHOOSE[lang] }, ...getCountries(lang)]
       : block.options[lang]
-
-    return options.map(
-      ({ value, label }) => html`<option value=${value}>${label}</option>`,
-    )
   },
 }

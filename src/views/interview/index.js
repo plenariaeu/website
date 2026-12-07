@@ -42,6 +42,7 @@ export function createInterview(lang) {
       entity.source = DEFAULT_SOURCE
       entity.search = ""
       entity.isSending = false
+      entity.answers = {}
     },
 
     init(entity) {
@@ -54,6 +55,19 @@ export function createInterview(lang) {
       entity.source = readSourceFromQuery(query) || DEFAULT_SOURCE
       const search = new URLSearchParams(query).toString()
       entity.search = search ? `?${search}` : ""
+    },
+
+    // The fields are controlled ui components, so the answers live here. Fields
+    // that take several answers (`isMultiple`) toggle the value in a list.
+    answerChange(entity, { name, value, isMultiple = false }) {
+      if (!isMultiple) {
+        entity.answers[name] = value
+        return
+      }
+      const values = entity.answers[name] ?? []
+      entity.answers[name] = values.includes(value)
+        ? values.filter((item) => item !== value)
+        : [...values, value]
     },
 
     stepNext(entity, payload, api) {
@@ -113,6 +127,7 @@ export function createInterview(lang) {
         content: this.renderInterview({
           ...entity,
           lang,
+          onAnswer: (answer) => api.notify(`#${id}:answerChange`, answer),
           onBack: () => api.notify(`#${id}:stepBack`),
           onNext: () => api.notify(`#${id}:stepNext`),
           onKeyDown: (event) => {

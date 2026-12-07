@@ -1,6 +1,12 @@
+import { Button } from "@inglorious/ui/button"
+import { Card } from "@inglorious/ui/card"
+import { Checkbox } from "@inglorious/ui/checkbox"
+import { Flex } from "@inglorious/ui/flex"
+import { Grid } from "@inglorious/ui/grid"
+import { Input } from "@inglorious/ui/input"
+import { Select } from "@inglorious/ui/select"
 import { html } from "@inglorious/web"
 
-import button from "./button.module.css"
 import { CHOOSE, getCountries } from "./countries.js"
 import { ROUTES } from "./routes.js"
 import styles from "./waitlist-form.module.css"
@@ -61,6 +67,17 @@ const T = {
 }
 
 /**
+ * The handlers of a type that shows the waiting-list form: the fields are
+ * controlled, so their values live in `entity.waitlist`.
+ */
+export const waitlistFormHandlers = {
+  waitlistFieldChange(entity, { name, value }) {
+    entity.waitlist ??= {}
+    entity.waitlist[name] = value
+  },
+}
+
+/**
  * The waiting-list form, collected by Netlify Forms as `lista-attesa`.
  */
 export const WaitlistForm = {
@@ -68,10 +85,14 @@ export const WaitlistForm = {
    * @param {Object} props
    * @param {"en" | "it" | "ro"} props.lang
    * @param {string} props.source - Where the sign-up comes from: `sito`, `link` or a `?da=` code.
+   * @param {Object<string, string | boolean>} [props.values] - The field values, by name.
+   * @param {(field: { name: string, value: string | boolean }) => void} props.onChange
    */
-  render({ lang, source }) {
+  render({ lang, source, values = {}, onChange }) {
     const t = T[lang]
     const [beforeLink, link, afterLink] = t.consent
+    const change = (name) => (value) => onChange({ name, value })
+    const choose = { value: "", label: CHOOSE[lang] }
 
     return html`<form
       class=${styles.wl}
@@ -91,58 +112,85 @@ export const WaitlistForm = {
           <input name="bot-field" tabindex="-1" autocomplete="off"
         /></label>
       </p>
-      <div class=${styles.field}>
-        <label class=${styles.lbl} for="wl-email">Email</label>
-        <input
-          type="email"
-          id="wl-email"
-          name="email"
-          required
-          autocomplete="email"
-          inputmode="email"
-        />
-      </div>
-      <div class=${styles.field}>
-        <label class=${styles.lbl} for="wl-paese">${t.country}</label>
-        <select id="wl-paese" name="paese" required>
-          <option value="">${CHOOSE[lang]}</option>
-          ${getCountries(lang).map(
-            ({ value, label }) =>
-              html`<option value=${value}>${label}</option>`,
-          )}
-        </select>
-      </div>
-      <div class="${styles.field} ${styles.full}">
-        <label class=${styles.lbl} for="wl-chi"
-          >${t.who} <span class=${styles.opt}>${t.optional}</span></label
-        >
-        <select id="wl-chi" name="con_chi">
-          <option value="">${CHOOSE[lang]}</option>
-          ${t.with.map(
-            ([value, label]) => html`<option value=${value}>${label}</option>`,
-          )}
-        </select>
-      </div>
-      <label class="${styles.check} ${styles.full}"
-        ><input type="checkbox" name="intervista" value="sì" /><span
-          >${t.chat}</span
-        ></label
-      >
-      <label class="${styles.check} ${styles.full}"
-        ><input type="checkbox" name="consenso" value="sì" required /><span
-          >${beforeLink}<a href=${ROUTES.privacy[lang]}>${link}</a
-          >${afterLink}</span
-        ></label
-      >
-      <div class="${styles.actions} ${styles.full}">
-        <button
-          type="submit"
-          class="${button.btn} ${button.primary} ${styles.submit}"
-        >
-          ${t.submit}
-        </button>
-        <p class=${styles.note}>${t.note}</p>
-      </div>
+      ${Card.render({
+        element: "div",
+        bodyPadding: "lg",
+        children: Grid.render({
+          columns: "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))",
+          gap: "lg",
+          children: html`${Input.render({
+              id: "wl-email",
+              name: "email",
+              label: "Email",
+              inputType: "email",
+              value: values.email ?? "",
+              isRequired: true,
+              isFullWidth: true,
+              autocomplete: "email",
+              inputmode: "email",
+              onChange: change("email"),
+            })}
+            ${Select.render({
+              id: "wl-paese",
+              name: "paese",
+              label: t.country,
+              value: values.paese ?? "",
+              options: [choose, ...getCountries(lang)],
+              isRequired: true,
+              isFullWidth: true,
+              onChange: change("paese"),
+            })}
+            <div class=${styles.full}>
+              ${Select.render({
+                id: "wl-chi",
+                name: "con_chi",
+                label: html`${t.who}
+                  <span class=${styles.opt}>${t.optional}</span>`,
+                value: values.con_chi ?? "",
+                options: [
+                  choose,
+                  ...t.with.map(([value, label]) => ({ value, label })),
+                ],
+                isFullWidth: true,
+                onChange: change("con_chi"),
+              })}
+            </div>
+            <div class=${styles.full}>
+              ${Checkbox.render({
+                name: "intervista",
+                value: "sì",
+                label: t.chat,
+                isChecked: !!values.intervista,
+                onChange: change("intervista"),
+              })}
+            </div>
+            <div class=${styles.full}>
+              ${Checkbox.render({
+                name: "consenso",
+                value: "sì",
+                label: html`${beforeLink}<a href=${ROUTES.privacy[lang]}
+                    >${link}</a
+                  >${afterLink}`,
+                isChecked: !!values.consenso,
+                isRequired: true,
+                onChange: change("consenso"),
+              })}
+            </div>
+            ${Flex.render({
+              className: styles.full,
+              align: "center",
+              wrap: "wrap",
+              gap: "md",
+              children: html`${Button.render({
+                  buttonType: "submit",
+                  color: "primary",
+                  size: "lg",
+                  children: t.submit,
+                })}
+                <p class=${styles.note}>${t.note}</p>`,
+            })}`,
+        }),
+      })}
     </form>`
   },
 }

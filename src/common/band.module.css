@@ -4,12 +4,7 @@
   color: var(--on-navy-soft);
 }
 .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
   padding-block: 18px;
-  flex-wrap: wrap;
 }
 .logo {
   display: block;

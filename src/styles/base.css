@@ -1,8 +1,27 @@
 /*
- * Global styles: fonts, elements and the few utilities every component shares.
- * Components style themselves with CSS modules next to them.
+ * Global styles: the @inglorious/ui components and their theme, fonts, elements
+ * and the few utilities every component shares. Components style themselves
+ * with CSS modules next to them.
+ *
+ * Cascade layers settle who wins without specificity fights: the element
+ * styles (`site`) yield to the ui components (`ui`), and everything unlayered
+ * (tokens, the Plenaria theme, utilities and the CSS modules) beats both.
  */
+@layer site, ui;
+
+@import "@inglorious/ui/base.css" layer(ui);
+@import "@inglorious/ui/themes/bootstrap.css" layer(ui);
+@import "@inglorious/ui/layout.css" layer(ui);
+@import "@inglorious/ui/button.css" layer(ui);
+@import "@inglorious/ui/card.css" layer(ui);
+@import "@inglorious/ui/badge.css" layer(ui);
+@import "@inglorious/ui/input.css" layer(ui);
+@import "@inglorious/ui/select.css" layer(ui);
+@import "@inglorious/ui/checkbox.css" layer(ui);
+@import "@inglorious/ui/radio-group.css" layer(ui);
+@import "@inglorious/ui/progress.css" layer(ui);
 @import "./tokens.css";
+@import "./theme.css";
 
 @font-face {
   font-family: "DM Sans";
@@ -40,60 +59,62 @@
   src: url(/fonts/space-grotesk-700.woff2) format("woff2");
 }
 
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer site {
+  * {
+    box-sizing: border-box;
   }
-}
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--body);
-  font-family: var(--text);
-  font-size: var(--step-0);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--text);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
 
-a {
-  color: var(--accent);
-  text-underline-offset: 3px;
-}
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--seat-yes);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-h1,
-h2,
-h3 {
-  font-family: var(--display);
-  color: var(--fg);
-  text-wrap: balance;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-p {
-  margin: 0;
-}
-img {
-  max-width: 100%;
-}
-[hidden] {
-  display: none !important;
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--seat-yes);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display);
+    color: var(--fg);
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  p {
+    margin: 0;
+  }
+  img {
+    max-width: 100%;
+  }
+  [hidden] {
+    display: none !important;
+  }
 }
 
 /* Utilities */
+/* The page column, on top of the ui Container. */
 .wrap {
   max-width: var(--maxw);
-  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 .eyebrow {

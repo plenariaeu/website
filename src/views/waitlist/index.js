@@ -4,7 +4,7 @@ import { pageHead, socialMeta } from "@/common/head"
 import { LANGS, localizedHead, ROUTES } from "@/common/routes"
 import { SoloPage } from "@/common/solo-page"
 import { readSource, readSourceFromQuery } from "@/common/source"
-import { WaitlistForm } from "@/common/waitlist-form"
+import { WaitlistForm, waitlistFormHandlers } from "@/common/waitlist-form"
 
 const DEFAULT_SOURCE = "link"
 
@@ -46,8 +46,11 @@ const T = {
  */
 export function createWaitlist(lang) {
   return {
+    ...waitlistFormHandlers,
+
     create(entity) {
       entity.source = DEFAULT_SOURCE
+      entity.waitlist = {}
     },
 
     init(entity) {
@@ -59,14 +62,20 @@ export function createWaitlist(lang) {
       entity.source = readSourceFromQuery(query) || DEFAULT_SOURCE
     },
 
-    render(entity) {
+    render(entity, api) {
       const t = T[lang]
 
       return SoloPage.render({
         lang,
         head: html`<h1>${t.heading}</h1>
           <p>${t.intro}</p>`,
-        content: html`${WaitlistForm.render({ lang, source: entity.source })}
+        content: html`${WaitlistForm.render({
+            lang,
+            source: entity.source,
+            values: entity.waitlist,
+            onChange: (field) =>
+              api.notify(`#${entity.id}:waitlistFieldChange`, field),
+          })}
           <p class=${SoloPage.styles.more}>
             <a href=${ROUTES.home[lang]}>${t.more}</a>
           </p>`,

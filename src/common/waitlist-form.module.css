@@ -1,81 +1,18 @@
 /* The waiting list form, on the home and on its own page. Whoever places it
    gives it its margin. */
 .wl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 20px;
   max-width: 760px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: clamp(18px, 3vw, 28px);
 }
-.wl .field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-.wl .full {
+.full {
   grid-column: 1 / -1;
 }
-.wl .lbl {
-  font-weight: 600;
-  color: var(--fg);
-  font-size: 0.9375rem;
-}
-.wl .opt {
+.opt {
   font-weight: 400;
   color: var(--muted);
 }
-.wl input[type="email"],
-.wl select {
-  font: inherit;
-  color: var(--fg);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 11px 12px;
-  width: 100%;
-  min-width: 0;
-}
-.wl input[type="email"]:focus-visible,
-.wl select:focus-visible {
-  outline: 2px solid var(--seat-yes);
-  outline-offset: 1px;
-}
-.wl .check {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 0.9375rem;
-  color: var(--body);
-}
-.wl .check input {
-  margin: 4px 0 0;
-  width: 18px;
-  height: 18px;
-  accent-color: var(--seat-yes);
-  flex: none;
-}
-.wl .actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.wl .note {
+.note {
   color: var(--muted);
   font-size: var(--step--1);
   flex: 1;
   min-width: 16em;
-  margin-top: 22px;
-}
-.wl .submit {
-  font-size: 1rem;
-}
-@media (max-width: 640px) {
-  .wl {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

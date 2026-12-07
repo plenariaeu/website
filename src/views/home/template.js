@@ -1,13 +1,18 @@
+import { Badge } from "@inglorious/ui/badge"
+import { Button } from "@inglorious/ui/button"
+import { Card } from "@inglorious/ui/card"
+import { Flex } from "@inglorious/ui/flex"
+import { Grid } from "@inglorious/ui/grid"
 import { html } from "@inglorious/web"
 import { unsafeHTML } from "@inglorious/web/directives/unsafe-html"
 
 import { BackToTop } from "@/common/back-to-top"
 import band from "@/common/band.module.css"
-import button from "@/common/button.module.css"
 import { encodeEntities } from "@/common/copy"
 import { Logo } from "@/common/logo"
 import { SOCIAL } from "@/common/organization"
 import { LANGS, ROUTES } from "@/common/routes"
+import { THEME, Wrap } from "@/common/theme"
 import { WaitlistForm } from "@/common/waitlist-form"
 
 import { Hemicycle } from "./hemicycle.js"
@@ -20,6 +25,12 @@ const PHONE_LABEL = "+39 339 1253684"
 
 /** Picks the text in the page language from the English, Italian and Romanian ones. */
 const tr = (lang) => (en, it, ro) => ({ en, it, ro })[lang]
+
+// The classes of a small outline ui Button, for the links written as raw HTML.
+const LINK_BUTTON = "iw-button iw-button-outline iw-button-default iw-button-sm"
+
+// Columns at least `min` wide, as many as fit.
+const columns = (min) => `repeat(auto-fit, minmax(min(100%, ${min}), 1fr))`
 
 /** A mailto link whose address is written as character references, see `encodeEntities`. */
 const mailLink = (address, className, label = encodeEntities(address)) =>
@@ -67,9 +78,10 @@ export const template = {
    * @param {(lang: "en" | "it" | "ro") => void} props.onLangChange
    * @param {() => void} props.onReplay
    * @param {() => void} props.onCopy
+   * @param {(field: { name: string, value: string | boolean }) => void} props.onWaitlistChange
    */
   renderHome(props) {
-    return html`<div id="site" class="home" lang=${props.lang}>
+    return html`<div id="site" class="${THEME} home" lang=${props.lang}>
       <header class=${band.band}>
         ${this.renderTopbar(props)} ${this.renderHero(props)}
       </header>
@@ -100,92 +112,124 @@ export const template = {
       ["contatti", t("Contact", "Contatti", "Contact")],
     ]
 
-    return html`<div class="wrap ${band.topbar}">
-      <a href=${ROUTES.home[lang]} aria-label="Plenaria"
-        >${Logo.render(band.logo)}</a
-      >
-      <nav class=${styles.topnav} aria-label="Menu">
-        <span class=${styles.navlinks}>
-          ${links.map(([id, label]) => html`<a href="#${id}">${label}</a>`)}
-        </span>
-        <span
-          class=${styles.lang}
-          role="group"
-          aria-label="Language / Lingua / Limba"
-        >
-          ${LANGS.map(
-            (code) =>
-              html`<button
-                type="button"
-                lang=${code}
-                aria-pressed=${String(lang === code)}
-                @click=${() => onLangChange(code)}
+    return Wrap.render({
+      children: Flex.render({
+        className: band.topbar,
+        justify: "between",
+        align: "center",
+        wrap: "wrap",
+        gap: "md",
+        children: html`<a href=${ROUTES.home[lang]} aria-label="Plenaria"
+            >${Logo.render(band.logo)}</a
+          >
+          ${Flex.render({
+            element: "nav",
+            className: styles.topnav,
+            align: "center",
+            wrap: "wrap",
+            gap: "lg",
+            "aria-label": "Menu",
+            children: html`${Flex.render({
+                element: "span",
+                className: styles.navlinks,
+                wrap: "wrap",
+                gap: "lg",
+                children: links.map(
+                  ([id, label]) => html`<a href="#${id}">${label}</a>`,
+                ),
+              })}
+              <span
+                class=${styles.lang}
+                role="group"
+                aria-label="Language / Lingua / Limba"
               >
-                ${code.toUpperCase()}
-              </button>`,
-          )}
-        </span>
-      </nav>
-    </div>`
+                ${LANGS.map((code) =>
+                  Button.render({
+                    variant: "ghost",
+                    size: "xs",
+                    shape: "pill",
+                    className: "on-navy",
+                    isPressed: lang === code,
+                    isAriaPressed: lang === code,
+                    lang: code,
+                    onClick: () => onLangChange(code),
+                    children: code.toUpperCase(),
+                  }),
+                )}
+              </span>`,
+          })}`,
+      }),
+    })
   },
 
   renderHero({ lang, revealed, isClosed, onReplay }) {
     const t = tr(lang)
 
-    return html`<div class="wrap ${styles.hero}" id="top">
-      <div>
-        <p class="eyebrow">
-          ${t(
-            "Deciding together, investing for real · opening planned for 2028",
-            "Decidere insieme, investire davvero · apertura prevista nel 2028",
-            "Decidem împreună, investim cu adevărat · deschidere prevăzută în 2028",
-          )}
-        </p>
-        <h1>
-          ${t(
-            "Learn to invest. On your own or with the people you love.",
-            "Impara a investire. Da solo o con le persone che ami.",
-            "Învață să investești. Singur sau cu oamenii pe care îi iubești.",
-          )}
-        </h1>
-        <p class=${styles.lead}>
-          ${t(
-            "Sharing always makes it better. Plenaria is the place where you decide together and invest for real: the group chooses with a method (thesis, estimates, vote), each member confirms their own order and the partner broker executes it, in each member’s own account. You can also invest on your own, in stocks and ETFs, and if you are starting from zero you get there with one short lesson a day, a demo account and an assistant. Our mission is to make financial education simple and accessible to everyone.",
-            "Condividere è sempre più bello. Plenaria è il posto dove si decide insieme e si investe davvero: il gruppo sceglie con un metodo (tesi, stime, voto), ognuno conferma il proprio ordine e lo esegue il broker partner, sul conto di ciascuno. Investi anche da solo, in azioni ed ETF, e se cominci da zero ci arrivi con una lezione breve al giorno, un conto demo e un assistente. La nostra missione è rendere l’educazione finanziaria semplice e alla portata di tutti.",
-            "Împreună e întotdeauna mai frumos. Plenaria este locul unde se decide împreună și se investește cu adevărat: grupul alege cu o metodă (teză, estimări, vot), fiecare își confirmă propriul ordin, iar brokerul partener îl execută, în contul fiecăruia. Poți investi și singur, în acțiuni și ETF-uri, iar dacă pornești de la zero ajungi acolo cu o lecție scurtă pe zi, un cont demo și un asistent. Misiunea noastră este să facem educația financiară simplă și accesibilă tuturor.",
-          )}
-        </p>
-        <p class=${styles.nameNote}>
-          ${t(
-            "The name comes from the plenary session, when the assembly sits in full and votes.",
-            "Il nome viene dalla seduta plenaria, quando l'assemblea si riunisce al completo e vota.",
-            "Numele vine de la ședința în plen, când adunarea se reunește în totalitate și votează.",
-          )}
-        </p>
-        <div class=${styles.cta}>
-          <a class="${button.btn} ${button.primary}" href="#lista"
-            >${t(
-              "Join the waiting list",
-              "Iscriviti alla lista d'attesa",
-              "Înscrie-te pe lista de așteptare",
-            )}</a
-          >
-          <a class="${button.btn} ${button.ghost}" href="#gruppi"
-            >${t("How it works", "Come funziona", "Cum funcționează")}</a
-          >
+    return Wrap.render({
+      id: "top",
+      className: styles.hero,
+      children: html`<div>
+          <p class="eyebrow">
+            ${t(
+              "Deciding together, investing for real · opening planned for 2028",
+              "Decidere insieme, investire davvero · apertura prevista nel 2028",
+              "Decidem împreună, investim cu adevărat · deschidere prevăzută în 2028",
+            )}
+          </p>
+          <h1>
+            ${t(
+              "Learn to invest. On your own or with the people you love.",
+              "Impara a investire. Da solo o con le persone che ami.",
+              "Învață să investești. Singur sau cu oamenii pe care îi iubești.",
+            )}
+          </h1>
+          <p class=${styles.lead}>
+            ${t(
+              "Sharing always makes it better. Plenaria is the place where you decide together and invest for real: the group chooses with a method (thesis, estimates, vote), each member confirms their own order and the partner broker executes it, in each member’s own account. You can also invest on your own, in stocks and ETFs, and if you are starting from zero you get there with one short lesson a day, a demo account and an assistant. Our mission is to make financial education simple and accessible to everyone.",
+              "Condividere è sempre più bello. Plenaria è il posto dove si decide insieme e si investe davvero: il gruppo sceglie con un metodo (tesi, stime, voto), ognuno conferma il proprio ordine e lo esegue il broker partner, sul conto di ciascuno. Investi anche da solo, in azioni ed ETF, e se cominci da zero ci arrivi con una lezione breve al giorno, un conto demo e un assistente. La nostra missione è rendere l’educazione finanziaria semplice e alla portata di tutti.",
+              "Împreună e întotdeauna mai frumos. Plenaria este locul unde se decide împreună și se investește cu adevărat: grupul alege cu o metodă (teză, estimări, vot), fiecare își confirmă propriul ordin, iar brokerul partener îl execută, în contul fiecăruia. Poți investi și singur, în acțiuni și ETF-uri, iar dacă pornești de la zero ajungi acolo cu o lecție scurtă pe zi, un cont demo și un asistent. Misiunea noastră este să facem educația financiară simplă și accesibilă tuturor.",
+            )}
+          </p>
+          <p class=${styles.nameNote}>
+            ${t(
+              "The name comes from the plenary session, when the assembly sits in full and votes.",
+              "Il nome viene dalla seduta plenaria, quando l'assemblea si riunisce al completo e vota.",
+              "Numele vine de la ședința în plen, când adunarea se reunește în totalitate și votează.",
+            )}
+          </p>
+          ${Flex.render({
+            className: styles.cta,
+            wrap: "wrap",
+            gap: "sm",
+            children: html`${Button.render({
+              color: "primary",
+              href: "#lista",
+              children: t(
+                "Join the waiting list",
+                "Iscriviti alla lista d'attesa",
+                "Înscrie-te pe lista de așteptare",
+              ),
+            })}
+            ${Button.render({
+              variant: "outline",
+              className: "on-navy",
+              href: "#gruppi",
+              children: t("How it works", "Come funziona", "Cum funcționează"),
+            })}`,
+          })}
         </div>
-      </div>
-      ${Hemicycle.render({ lang, revealed, isClosed, onReplay })}
-    </div>`
+        ${Hemicycle.render({ lang, revealed, isClosed, onReplay })}`,
+    })
   },
 
   renderBlock({ id, label, content, after }) {
     return html`<section class=${styles.block} id=${id}>
-      <div class="wrap ${styles.blockGrid}">
-        <p class="eyebrow ${styles.label}">${label}</p>
-        <div class=${styles.content}>${content}</div>
-      </div>
-      ${after ? html`<div class="wrap">${after}</div>` : ""}
+      ${Wrap.render({
+        className: styles.blockGrid,
+        children: html`<p class="eyebrow ${styles.label}">${label}</p>
+          <div class=${styles.content}>${content}</div>`,
+      })}
+      ${after ? Wrap.render({ children: after }) : ""}
     </section>`
   },
 
@@ -200,6 +244,17 @@ export const template = {
           </li>`,
       )}
     </ol>`
+  },
+
+  /** A tinted card that stresses a point under the steps. */
+  renderNote(text) {
+    return Card.render({
+      element: "div",
+      variant: "sunk",
+      className: styles.ownership,
+      bodyPadding: "md",
+      children: text,
+    })
   },
 
   renderProblem({ lang }) {
@@ -338,13 +393,13 @@ export const template = {
           )}
         </p>`,
       after: html`${this.renderSteps(steps)}
-        <p class=${styles.ownership}>
-          ${t(
-            "No pooled account: everyone invests from their own account and can leave whenever they want, under the group’s rules. Learners can do all of this first in a trial group.",
-            "Nessun conto comune: ognuno investe dal proprio conto e può uscire quando vuole, secondo le regole del gruppo. Chi impara può fare tutto questo prima in un gruppo di prova.",
-            "Niciun cont comun: fiecare investește din propriul cont și poate ieși când vrea, după regulile grupului. Cine învață poate face toate acestea mai întâi într-un grup de probă.",
-          )}
-        </p>`,
+      ${this.renderNote(
+        t(
+          "No pooled account: everyone invests from their own account and can leave whenever they want, under the group’s rules. Learners can do all of this first in a trial group.",
+          "Nessun conto comune: ognuno investe dal proprio conto e può uscire quando vuole, secondo le regole del gruppo. Chi impara può fare tutto questo prima in un gruppo di prova.",
+          "Niciun cont comun: fiecare investește din propriul cont și poate ieși când vrea, după regulile grupului. Cine învață poate face toate acestea mai întâi într-un grup de probă.",
+        ),
+      )}`,
     })
   },
 
@@ -413,13 +468,13 @@ export const template = {
           )}
         </p>`,
       after: html`${this.renderSteps(steps)}
-        <p class=${styles.ownership}>
-          ${t(
-            "The securities always stay yours, in your own account. The assistant explains, drafts and summarises; it never tells you what to buy.",
-            "I titoli restano sempre tuoi, sul tuo conto. L'assistente spiega, compila e riassume; non ti dice mai cosa comprare.",
-            "Titlurile rămân mereu ale tale, în contul tău. Asistentul explică, completează și rezumă; nu îți spune niciodată ce să cumperi.",
-          )}
-        </p>`,
+      ${this.renderNote(
+        t(
+          "The securities always stay yours, in your own account. The assistant explains, drafts and summarises; it never tells you what to buy.",
+          "I titoli restano sempre tuoi, sul tuo conto. L'assistente spiega, compila e riassume; non ti dice mai cosa comprare.",
+          "Titlurile rămân mereu ale tale, în contul tău. Asistentul explică, completează și rezumă; nu îți spune niciodată ce să cumperi.",
+        ),
+      )}`,
     })
   },
 
@@ -489,8 +544,11 @@ export const template = {
             "Când investești, ai un singur cont deschis pe numele tău la un broker partener autorizat, care execută ordinele: Plenaria organizează deciziile și te învață; titlurile și banii rămân ai tăi. Lecțiile sunt gratuite și rămân gratuite.",
           )}
         </p>
-        <div class=${styles.offer}>
-          ${items.map(
+        ${Grid.render({
+          className: styles.offer,
+          columns: columns("18rem"),
+          gap: "lg",
+          children: items.map(
             (item) =>
               html`<div
                 class=${
@@ -499,12 +557,23 @@ export const template = {
                     : styles.offerItem
                 }
               >
-                ${item.soon ? html`<span class=${styles.soon}>${item.soon}</span>` : ""}
+                ${
+                  item.soon
+                    ? Badge.render({
+                        color: "primary",
+                        variant: "outline",
+                        size: "sm",
+                        shape: "pill",
+                        className: styles.soon,
+                        children: item.soon,
+                      })
+                    : ""
+                }
                 <h3>${item.title}</h3>
                 <p>${item.text}</p>
               </div>`,
-          )}
-        </div>`,
+          ),
+        })}`,
     })
   },
 
@@ -591,15 +660,18 @@ export const template = {
             "Reguli clare, stabilite de grup.",
           )}
         </h2>
-        <div class=${styles.rules}>
-          ${rules.map(
+        ${Grid.render({
+          className: styles.rules,
+          columns: columns("18rem"),
+          gap: "none",
+          children: rules.map(
             ([title, text]) =>
               html`<div class=${styles.rule}>
                 <h3>${title}</h3>
                 <p>${text}</p>
               </div>`,
-          )}
-        </div>`,
+          ),
+        })}`,
     })
   },
 
@@ -650,8 +722,11 @@ export const template = {
             "Pornim din Italia; în engleză pentru cei care locuiesc în celelalte țări din UE; apoi câte o țară pe rând, cu lecții în limba locală. În fiecare țară, mai întâi se învață, apoi se investește. Un grup poate reuni prieteni care locuiesc în țări diferite: fiecare investește din propriul cont.",
           )}
         </p>
-        <div class=${styles.launch}>
-          ${phases.map(
+        ${Grid.render({
+          className: styles.launch,
+          columns: columns("12rem"),
+          gap: "xl",
+          children: phases.map(
             ([when, where, isFirst]) =>
               html`<div
                 class=${
@@ -663,8 +738,8 @@ export const template = {
                 <span class=${styles.when}>${when}</span>
                 <span class=${styles.where}>${where}</span>
               </div>`,
-          )}
-        </div>`,
+          ),
+        })}`,
     })
   },
 
@@ -766,40 +841,44 @@ export const template = {
             "Un proiect născut la Torino.",
           )}
         </h2>
-        <div class=${styles.team}>
-          ${people.map(
-            (person) =>
-              html`<div class=${styles.person}>
-                <img
-                  class=${styles.portrait}
-                  src=${person.photo}
-                  width="480"
-                  height="600"
-                  alt=${person.name}
-                />
-                <div class=${styles.personText}>
-                  <h3>${person.name}</h3>
-                  <span class=${styles.role}>${person.role}</span>
-                  <p>${person.bio}</p>
-                  ${mailLink(person.email, styles.personMail)}
-                </div>
-              </div>`,
-          )}
-          <div>
-            <p class=${styles.seekTitle}>
-              ${t("We are looking for", "Cerchiamo", "Căutăm")}
-            </p>
-            <ul class=${styles.seek}>
-              ${seeking.map(
-                ([what, why]) => html`<li><strong>${what}</strong>${why}</li>`,
-              )}
-            </ul>
-          </div>
-        </div>`,
+        ${Flex.render({
+          className: styles.team,
+          direction: "column",
+          gap: "xl",
+          children: html`${people.map(
+              (person) =>
+                html`<div class=${styles.person}>
+                  <img
+                    class=${styles.portrait}
+                    src=${person.photo}
+                    width="480"
+                    height="600"
+                    alt=${person.name}
+                  />
+                  <div class=${styles.personText}>
+                    <h3>${person.name}</h3>
+                    <span class=${styles.role}>${person.role}</span>
+                    <p>${person.bio}</p>
+                    ${mailLink(person.email, styles.personMail)}
+                  </div>
+                </div>`,
+            )}
+            <div>
+              <p class=${styles.seekTitle}>
+                ${t("We are looking for", "Cerchiamo", "Căutăm")}
+              </p>
+              <ul class=${styles.seek}>
+                ${seeking.map(
+                  ([what, why]) =>
+                    html`<li><strong>${what}</strong>${why}</li>`,
+                )}
+              </ul>
+            </div>`,
+        })}`,
     })
   },
 
-  renderWaitlist({ lang }) {
+  renderWaitlist({ lang, waitlist, onWaitlistChange }) {
     const t = tr(lang)
 
     return this.renderBlock({
@@ -819,32 +898,45 @@ export const template = {
             "Plenaria nu este încă activă. Lasă-ne adresa de e-mail: te anunțăm când se deschid înregistrarea, lecțiile și portofoliul de probă, iar primii înscriși intră în pilot.",
           )}
         </p>
-        ${WaitlistForm.render({ lang, source: "sito" })}
-        <div class=${styles.partecipa}>
-          <p>
-            <b
-              >${t(
-                "Got five minutes?",
-                "Hai cinque minuti?",
-                "Ai cinci minute?",
-              )}</b
-            >
-            ${t(
-              "Answer twelve questions about how you invest and what you expect from a group: they help us build Plenaria. No amounts, no wealth; answers are anonymous.",
-              "Rispondi a dodici domande su come investi e su cosa ti aspetti da un gruppo: ci aiutano a costruire Plenaria. Nessun importo, nessun patrimonio; risposte anonime.",
-              "Răspunde la douăsprezece întrebări despre cum investești și ce aștepți de la un grup: ne ajută să construim Plenaria. Fără sume, fără averi; răspunsurile sunt anonime.",
-            )}
-          </p>
-          <a
-            class="${button.btn} ${button.primary}"
-            href=${ROUTES.interview[lang]}
-            >${t(
-              "Answer the interview",
-              "Rispondi all'intervista",
-              "Răspunde la interviu",
-            )}</a
-          >
-        </div>`,
+        ${WaitlistForm.render({
+          lang,
+          source: "sito",
+          values: waitlist,
+          onChange: onWaitlistChange,
+        })}
+        ${Card.render({
+          element: "div",
+          variant: "sunk",
+          className: styles.partecipa,
+          children: Flex.render({
+            direction: "column",
+            align: "start",
+            gap: "sm",
+            children: html`<p>
+                <b
+                  >${t(
+                    "Got five minutes?",
+                    "Hai cinque minuti?",
+                    "Ai cinci minute?",
+                  )}</b
+                >
+                ${t(
+                  "Answer twelve questions about how you invest and what you expect from a group: they help us build Plenaria. No amounts, no wealth; answers are anonymous.",
+                  "Rispondi a dodici domande su come investi e su cosa ti aspetti da un gruppo: ci aiutano a costruire Plenaria. Nessun importo, nessun patrimonio; risposte anonime.",
+                  "Răspunde la douăsprezece întrebări despre cum investești și ce aștepți de la un grup: ne ajută să construim Plenaria. Fără sume, fără averi; răspunsurile sunt anonime.",
+                )}
+              </p>
+              ${Button.render({
+                color: "primary",
+                href: ROUTES.interview[lang],
+                children: t(
+                  "Answer the interview",
+                  "Rispondi all'intervista",
+                  "Răspunde la interviu",
+                ),
+              })}`,
+          }),
+        })}`,
     })
   },
 
@@ -864,65 +956,88 @@ export const template = {
             "Scrie-ne sau sună-ne ca să afli mai multe despre proiect, să primești prezentarea sau să candidezi ca profesor de finanțe comportamentale.",
           )}
         </p>
-        <div class=${styles.contact}>
-          <span class=${styles.mail} id="mail"
-            >${unsafeHTML(encodeEntities(CONTACT_EMAIL))}</span
-          >
-          <span class=${styles.contactActions}>
-            ${mailLink(
-              CONTACT_EMAIL,
-              styles.copy,
-              t("Send an email", "Scrivi una email", "Trimite un e-mail"),
-            )}
-            <button type="button" class=${styles.copy} @click=${onCopy}>
-              ${
-                isCopied
+        ${Flex.render({
+          className: styles.contact,
+          align: "center",
+          wrap: "wrap",
+          gap: "sm",
+          children: html`<span class=${styles.mail} id="mail"
+              >${unsafeHTML(encodeEntities(CONTACT_EMAIL))}</span
+            >
+            ${Flex.render({
+              element: "span",
+              isInline: true,
+              wrap: "wrap",
+              gap: "sm",
+              children: html`${mailLink(
+                CONTACT_EMAIL,
+                LINK_BUTTON,
+                t("Send an email", "Scrivi una email", "Trimite un e-mail"),
+              )}
+              ${Button.render({
+                variant: "outline",
+                size: "sm",
+                onClick: onCopy,
+                children: isCopied
                   ? t("Copied", "Copiato", "Copiat")
-                  : t("Copy address", "Copia indirizzo", "Copiază adresa")
-              }
-            </button>
-          </span>
-        </div>
-        <div class=${styles.channels}>
-          <div class=${styles.row}>
-            <span class=${styles.lbl}
-              >${t(
-                "Phone and WhatsApp",
-                "Telefono e WhatsApp",
-                "Telefon și WhatsApp",
-              )}</span
-            >
-            <a class=${styles.copy} href="tel:${PHONE}"
-              >${PHONE_ICON}${t("Call", "Chiama", "Sună la")} ${PHONE_LABEL}</a
-            >
-            <a
-              class=${styles.copy}
-              href=${WHATSAPP}
-              target="_blank"
-              rel="noopener"
-              >${CHAT_ICON}${t(
+                  : t("Copy address", "Copia indirizzo", "Copiază adresa"),
+              })}`,
+            })}`,
+        })}
+        ${Flex.render({
+          className: styles.channels,
+          direction: "column",
+          gap: "sm",
+          children: html`${this.renderChannels(
+            t(
+              "Phone and WhatsApp",
+              "Telefono e WhatsApp",
+              "Telefon și WhatsApp",
+            ),
+            html`${Button.render({
+              variant: "outline",
+              size: "sm",
+              href: `tel:${PHONE}`,
+              children: html`${PHONE_ICON}${t("Call", "Chiama", "Sună la")}
+              ${PHONE_LABEL}`,
+            })}
+            ${Button.render({
+              variant: "outline",
+              size: "sm",
+              href: WHATSAPP,
+              target: "_blank",
+              rel: "noopener",
+              children: html`${CHAT_ICON}${t(
                 "Message us on WhatsApp",
                 "Scrivi su WhatsApp",
                 "Scrie-ne pe WhatsApp",
-              )}</a
-            >
-          </div>
-          <div class=${styles.row}>
-            <span class=${styles.lbl}
-              >${t("Follow us", "Seguici", "Urmărește-ne")}</span
-            >
-            ${SOCIAL.map(
-              ([name, href]) =>
-                html`<a
-                  class=${styles.copy}
-                  href=${href}
-                  target="_blank"
-                  rel="noopener"
-                  >${name} ↗</a
-                >`,
-            )}
-          </div>
-        </div>`,
+              )}`,
+            })}`,
+          )}
+          ${this.renderChannels(
+            t("Follow us", "Seguici", "Urmărește-ne"),
+            SOCIAL.map(([name, href]) =>
+              Button.render({
+                variant: "outline",
+                size: "sm",
+                href,
+                target: "_blank",
+                rel: "noopener",
+                children: `${name} ↗`,
+              }),
+            ),
+          )}`,
+        })}`,
+    })
+  },
+
+  /** A row of contact channels with its label. */
+  renderChannels(label, links) {
+    return Flex.render({
+      align: "center",
+      wrap: "wrap",
+      gap: "sm",
+      children: html`<span class=${styles.lbl}>${label}</span>${links}`,
     })
   },
 
@@ -930,32 +1045,40 @@ export const template = {
     const t = tr(lang)
 
     return html`<footer class=${styles.footer}>
-      <div class="wrap ${styles.foot}">
-        <p>
-          ${t(
-            "© 2026 Plenaria. Early-stage project: the company is being incorporated and the service is not yet live. This site does not offer investment services, advice or training: the lessons described will arrive with the opening. It uses no cookies and measures visits with aggregate statistics; it collects personal data only if you join the waiting list, answer the interview or write to us (",
-            "© 2026 Plenaria. Progetto in fase di avvio: la società è in costituzione e il servizio non è ancora attivo. Questo sito non offre servizi di investimento, consulenza né formazione: le lezioni descritte arriveranno con l'apertura. Non usa cookie e misura le visite con statistiche aggregate; raccoglie dati personali solo se ti iscrivi alla lista d'attesa, rispondi all'intervista o ci scrivi (",
-            "© 2026 Plenaria. Proiect în fază de pornire: societatea este în curs de constituire, iar serviciul nu este încă activ. Acest site nu oferă servicii de investiții, consultanță sau formare: lecțiile descrise vor veni odată cu deschiderea. Nu folosește cookie-uri și măsoară vizitele cu statistici agregate; colectează date personale doar dacă te înscrii pe lista de așteptare, răspunzi la interviu sau ne scrii (",
-          )}<a href=${ROUTES.privacy[lang]}
-            >${t(
-              "privacy notice",
-              "informativa privacy",
-              "nota de confidențialitate",
-            )}</a
-          >${t(
-            "). Controller: Gualtiero Alberto Grimaldi.",
-            "). Titolare: Gualtiero Alberto Grimaldi.",
-            "). Operator: Gualtiero Alberto Grimaldi.",
-          )}
-        </p>
-        <nav class=${styles.footLinks} aria-label="Plenaria">
-          ${SOCIAL.map(
-            ([name, href]) =>
-              html`<a href=${href} target="_blank" rel="noopener">${name}</a>`,
-          )}<a href=${WHATSAPP} target="_blank" rel="noopener">WhatsApp</a
-          ><a href="tel:${PHONE}">${PHONE_LABEL}</a>
-        </nav>
-      </div>
+      ${Wrap.render({
+        children: Flex.render({
+          className: styles.foot,
+          justify: "between",
+          wrap: "wrap",
+          gap: "md",
+          children: html`<p>
+              ${t(
+                "© 2026 Plenaria. Early-stage project: the company is being incorporated and the service is not yet live. This site does not offer investment services, advice or training: the lessons described will arrive with the opening. It uses no cookies and measures visits with aggregate statistics; it collects personal data only if you join the waiting list, answer the interview or write to us (",
+                "© 2026 Plenaria. Progetto in fase di avvio: la società è in costituzione e il servizio non è ancora attivo. Questo sito non offre servizi di investimento, consulenza né formazione: le lezioni descritte arriveranno con l'apertura. Non usa cookie e misura le visite con statistiche aggregate; raccoglie dati personali solo se ti iscrivi alla lista d'attesa, rispondi all'intervista o ci scrivi (",
+                "© 2026 Plenaria. Proiect în fază de pornire: societatea este în curs de constituire, iar serviciul nu este încă activ. Acest site nu oferă servicii de investiții, consultanță sau formare: lecțiile descrise vor veni odată cu deschiderea. Nu folosește cookie-uri și măsoară vizitele cu statistici agregate; colectează date personale doar dacă te înscrii pe lista de așteptare, răspunzi la interviu sau ne scrii (",
+              )}<a href=${ROUTES.privacy[lang]}
+                >${t(
+                  "privacy notice",
+                  "informativa privacy",
+                  "nota de confidențialitate",
+                )}</a
+              >${t(
+                "). Controller: Gualtiero Alberto Grimaldi.",
+                "). Titolare: Gualtiero Alberto Grimaldi.",
+                "). Operator: Gualtiero Alberto Grimaldi.",
+              )}
+            </p>
+            <nav class=${styles.footLinks} aria-label="Plenaria">
+              ${SOCIAL.map(
+                ([name, href]) =>
+                  html`<a href=${href} target="_blank" rel="noopener"
+                    >${name}</a
+                  >`,
+              )}<a href=${WHATSAPP} target="_blank" rel="noopener">WhatsApp</a
+              ><a href="tel:${PHONE}">${PHONE_LABEL}</a>
+            </nav>`,
+        }),
+      })}
     </footer>`
   },
 }
