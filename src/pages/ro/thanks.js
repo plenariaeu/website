@@ -3,6 +3,6 @@ import {
   createWaitlistThanksMetadata,
 } from "@/views/waitlist-thanks"
 
-export const RoMultumim = createWaitlistThanks("ro")
+export const RoThanks = createWaitlistThanks("ro")
 
 export const metadata = createWaitlistThanksMetadata("ro")

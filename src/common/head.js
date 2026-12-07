@@ -1,4 +1,4 @@
-const ORIGIN = "https://www.plenaria.eu"
+import { ORGANIZATION_LD, ORIGIN } from "./organization.js"
 
 export const OG_LOCALES = { it: "it_IT", en: "en_GB", ro: "ro_RO" }
 
@@ -27,6 +27,7 @@ const ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">
  * @param {string} [options.defaultPath] - The `x-default` alternate.
  * @param {boolean} [options.hasIcons=true] - Whether to link all the icons, or the SVG one only.
  * @param {string[]} [options.ogAlternates] - Languages of the alternate versions, for Open Graph.
+ * @param {boolean} [options.hasOrganization=false] - Whether to describe Plenaria to search engines, see `ORGANIZATION_LD`.
  * @returns {string}
  */
 export function pageHead({
@@ -35,6 +36,7 @@ export function pageHead({
   defaultPath,
   hasIcons = true,
   ogAlternates = [],
+  hasOrganization = false,
 } = {}) {
   const links = [
     // Open Graph allows several alternate locales, which `meta` can't repeat.
@@ -52,6 +54,8 @@ export function pageHead({
     hasIcons
       ? ICONS
       : `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
+    hasOrganization &&
+      `<script type="application/ld+json">${ORGANIZATION_LD}</script>`,
     ANALYTICS,
   ]
 

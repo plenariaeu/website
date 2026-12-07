@@ -2,6 +2,7 @@ import "@/styles/base.css"
 
 import { html, nothing } from "@inglorious/web"
 
+import { BackToTop } from "./back-to-top.js"
 import band from "./band.module.css"
 import { Logo } from "./logo.js"
 import { ROUTES } from "./routes.js"
@@ -46,6 +47,7 @@ export const SoloPage = {
         }
       </header>
       <main><div class="wrap">${content}</div></main>
+      ${BackToTop.render(lang)}
     </div>`
   },
 }

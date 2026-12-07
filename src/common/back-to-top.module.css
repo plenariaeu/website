@@ -1,0 +1,48 @@
+/* The back-to-top button, fixed in the bottom right corner. */
+.toTop {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--navy-line);
+  background: var(--navy);
+  color: var(--on-navy);
+  box-shadow: 0 6px 20px rgba(20, 33, 61, 0.25);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.toTop:hover {
+  background: var(--navy-2);
+}
+
+/* Hidden at the top of the page, shown once it has scrolled a screen's worth. */
+@supports (animation-timeline: scroll()) {
+  .toTop {
+    animation: reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+@keyframes reveal {
+  0%,
+  60% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toTop {
+    transition: none;
+  }
+}

@@ -2,47 +2,59 @@ import { html, svg } from "@inglorious/web"
 
 import styles from "./hemicycle.module.css"
 
-// 35 seats on four arcs, around the presiding desk: radius and seats of each.
+// Three sectors of seats around the presiding desk, with aisles of the same
+// width all the way out between them. Rows hold more seats the farther they are
+// from the desk: 3, 4, 5 and 6 per sector.
+const SECTORS = 3
+const AISLES = 2
 const ROWS = [
-  { radius: 70, seats: 5 },
-  { radius: 100, seats: 8 },
-  { radius: 130, seats: 10 },
-  { radius: 160, seats: 12 },
+  { radius: 70, seats: 3 },
+  { radius: 100, seats: 4 },
+  { radius: 130, seats: 5 },
+  { radius: 160, seats: 6 },
 ]
+const AISLE = 40 // between the centres of the seats on either side
+const ARC_GAP = 1 // a row of n seats spans its arc in n - 1 steps
 const CX = 180
 const CY = 185
-const R = 9
-const ABSENT_R = 3.5
-const NO_R = 7.5 // hollow seats: with their stroke, as wide as the filled ones
+const R = 8
+const ABSENT_R = 3
+const NO_R = 6.75 // hollow seats: with their stroke, as wide as the filled ones
 const DECIMALS = 1
-const YES = 22
-const NO = 9 // the remaining 4 did not vote
 
-export const SEAT_COUNT = ROWS.map(({ seats }) => seats).reduce((a, b) => a + b)
+// Seats fill from the left (π) to the right (0), and from the desk out where
+// two seats share an angle, like a vote counted across the chamber.
+const POSITIONS = ROWS.flatMap(({ radius: r, seats }) => {
+  const aisle = AISLE / r
+  const sector = (Math.PI - AISLES * aisle) / SECTORS
 
-const ARC_GAP = 1 // a row of n seats spans its half circle in n - 1 steps
+  return Array.from({ length: SECTORS }, (_, i) =>
+    Array.from({ length: seats }, (_, k) => {
+      const a =
+        Math.PI - i * (sector + aisle) - (k * sector) / (seats - ARC_GAP)
+      return { x: CX + r * Math.cos(a), y: CY - r * Math.sin(a), a, r }
+    }),
+  ).flat()
+}).sort((p, q) => q.a - p.a || p.r - q.r)
 
-// Seats fill from the left, row by row, like a vote counted across the chamber.
-const SEATS = ROWS.flatMap(({ radius: r, seats }) =>
-  Array.from({ length: seats }, (_, k) => {
-    const a = Math.PI - (k * Math.PI) / (seats - ARC_GAP)
-    return { x: CX + r * Math.cos(a), y: CY - r * Math.sin(a), a, r }
-  }),
-)
-  .sort((p, q) => q.a - p.a || p.r - q.r)
-  .map((seat, i) => ({
-    ...seat,
-    kind: i < YES ? "yes" : i < YES + NO ? "no" : "abs",
-  }))
+export const SEAT_COUNT = POSITIONS.length
+const YES = 34
+const NO = 14 // the remaining 6 did not vote
+const VOTERS = YES + NO
+
+const SEATS = POSITIONS.map((seat, i) => ({
+  ...seat,
+  kind: i < YES ? "yes" : i < VOTERS ? "no" : "abs",
+}))
 
 const TEXT = {
   it: {
-    title: "Un gruppo di 35 membri vota",
+    title: `Un gruppo di ${SEAT_COUNT} membri vota`,
     example: "Esempio",
     label: "Emiciclo di voto",
-    open: "Voto in corso · hanno votato 31 membri su 35",
+    open: `Voto in corso · hanno votato ${VOTERS} membri su ${SEAT_COUNT}`,
     openSub: "Il risultato si vede alla chiusura.",
-    closed: "Voto chiuso · 22 sì, 9 no · proposta approvata",
+    closed: `Voto chiuso · ${YES} sì, ${NO} no · proposta approvata`,
     closedSub: "Ora ogni membro decide se confermare e per quale importo.",
     yes: "Sì",
     no: "No",
@@ -50,12 +62,12 @@ const TEXT = {
     replay: "Rivedi il voto",
   },
   en: {
-    title: "A group of 35 members votes",
+    title: `A group of ${SEAT_COUNT} members votes`,
     example: "Example",
     label: "Voting hemicycle",
-    open: "Voting open · 31 of 35 members have voted",
+    open: `Voting open · ${VOTERS} of ${SEAT_COUNT} members have voted`,
     openSub: "The result is shown when voting closes.",
-    closed: "Voting closed · 22 yes, 9 no · proposal approved",
+    closed: `Voting closed · ${YES} yes, ${NO} no · proposal approved`,
     closedSub: "Now each member decides whether to confirm, and for how much.",
     yes: "Yes",
     no: "No",
@@ -63,12 +75,12 @@ const TEXT = {
     replay: "Replay the vote",
   },
   ro: {
-    title: "Un grup de 35 de membri votează",
+    title: `Un grup de ${SEAT_COUNT} de membri votează`,
     example: "Exemplu",
     label: "Hemiciclu de vot",
-    open: "Vot în desfășurare · au votat 31 din 35 de membri",
+    open: `Vot în desfășurare · au votat ${VOTERS} din ${SEAT_COUNT} de membri`,
     openSub: "Rezultatul se vede la închiderea votului.",
-    closed: "Vot închis · 22 da, 9 nu · propunere aprobată",
+    closed: `Vot închis · ${YES} da, ${NO} nu · propunere aprobată`,
     closedSub: "Acum fiecare membru decide dacă confirmă și pentru ce sumă.",
     yes: "Da",
     no: "Nu",

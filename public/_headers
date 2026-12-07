@@ -5,8 +5,20 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/prototipo-9k3f/*
+/prototype/*
   X-Robots-Tag: noindex, nofollow
 
-/materiali-k4r8/*
+/it/prototype/*
+  X-Robots-Tag: noindex, nofollow
+
+/ro/prototype/*
+  X-Robots-Tag: noindex, nofollow
+
+/materials/*
+  X-Robots-Tag: noindex, nofollow
+
+/it/materials/*
+  X-Robots-Tag: noindex, nofollow
+
+/ro/materials/*
   X-Robots-Tag: noindex, nofollow

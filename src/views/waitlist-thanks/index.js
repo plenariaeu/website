@@ -12,7 +12,7 @@ const T = {
     heading: "Sei in lista.",
     intro:
       "Grazie. Ti scriveremo quando aprono registrazione, lezioni e portafoglio di prova. Si impara meglio insieme: manda questo link a chi vorresti al tuo fianco.",
-    link: "www.plenaria.eu/it/lista",
+    link: "www.plenaria.eu/it/waitlist",
     copy: "Copia link",
     copied: "Copiato",
     cta: "Hai cinque minuti? Rispondi a dodici domande: ci aiutano a costruire Plenaria.",
@@ -36,7 +36,7 @@ const T = {
     heading: "Ești pe listă.",
     intro:
       "Mulțumim. Îți vom scrie când se deschid înregistrarea, lecțiile și portofoliul de probă. Se învață mai bine împreună: trimite acest link celor pe care i-ai vrea alături.",
-    link: "www.plenaria.eu/ro/lista",
+    link: "www.plenaria.eu/ro/waitlist",
     copy: "Copiază linkul",
     copied: "Copiat",
     cta: "Ai cinci minute? Răspunde la douăsprezece întrebări: ne ajută să construim Plenaria.",

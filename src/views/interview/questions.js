@@ -1,3 +1,5 @@
+import { ROUTES } from "@/common/routes"
+
 // The twelve screens of the interview, in Italian, English and Romanian. Field names
 // and values are what Netlify Forms collects as `intervista-2`: the same in every language.
 //
@@ -1432,19 +1434,19 @@ export const STEPS = [
         text: {
           it: {
             before: "Ho almeno 18 anni e ho letto l'",
-            href: "/it/privacy/",
+            href: ROUTES.privacy.it,
             link: "informativa privacy",
             after: ".",
           },
           en: {
             before: "I am at least 18 and have read the ",
-            href: "/privacy/",
+            href: ROUTES.privacy.en,
             link: "privacy notice",
             after: ".",
           },
           ro: {
             before: "Am cel puțin 18 ani și am citit ",
-            href: "/ro/confidentialitate/",
+            href: ROUTES.privacy.ro,
             link: "nota de confidențialitate",
             after: ".",
           },

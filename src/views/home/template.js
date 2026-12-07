@@ -1,10 +1,12 @@
 import { html } from "@inglorious/web"
 import { unsafeHTML } from "@inglorious/web/directives/unsafe-html"
 
+import { BackToTop } from "@/common/back-to-top"
 import band from "@/common/band.module.css"
 import button from "@/common/button.module.css"
 import { encodeEntities } from "@/common/copy"
 import { Logo } from "@/common/logo"
+import { SOCIAL } from "@/common/organization"
 import { LANGS, ROUTES } from "@/common/routes"
 import { WaitlistForm } from "@/common/waitlist-form"
 
@@ -15,11 +17,6 @@ export const CONTACT_EMAIL = "gualtiero@plenaria.eu"
 const PHONE = "+393391253684"
 const WHATSAPP = "https://wa.me/393391253684"
 const PHONE_LABEL = "+39 339 1253684"
-const SOCIAL = [
-  ["LinkedIn", "https://www.linkedin.com/company/plenariaeu"],
-  ["Facebook", "https://www.facebook.com/plenariaue"],
-  ["Instagram", "https://www.instagram.com/plenariaeu/"],
-]
 
 /** Picks the text in the page language from the English, Italian and Romanian ones. */
 const tr = (lang) => (en, it, ro) => ({ en, it, ro })[lang]
@@ -83,7 +80,7 @@ export const template = {
         ${this.renderAbout(props)} ${this.renderWaitlist(props)}
         ${this.renderContact(props)}
       </main>
-      ${this.renderFooter(props)}
+      ${this.renderFooter(props)} ${BackToTop.render(props.lang)}
     </div>`
   },
 
@@ -104,7 +101,9 @@ export const template = {
     ]
 
     return html`<div class="wrap ${band.topbar}">
-      <a href="#top" aria-label="Plenaria">${Logo.render(band.logo)}</a>
+      <a href=${ROUTES.home[lang]} aria-label="Plenaria"
+        >${Logo.render(band.logo)}</a
+      >
       <nav class=${styles.topnav} aria-label="Menu">
         <span class=${styles.navlinks}>
           ${links.map(([id, label]) => html`<a href="#${id}">${label}</a>`)}

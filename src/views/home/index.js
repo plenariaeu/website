@@ -141,18 +141,30 @@ function selectEmail() {
 const META = {
   it: {
     title: "Plenaria · Impara a investire, da solo o con le persone che ami",
+    // For search results, which cut it at about 155 characters; social
+    // previews show the longer `description`.
+    summary:
+      "Impara a investire e decidi insieme: in gruppo con tesi, stime e voto, o da solo, in azioni ed ETF. Lezioni gratis. Apertura prevista nel 2028.",
     description:
       "Plenaria è il posto dove si decide insieme e si investe davvero: in gruppo con tesi, stime e voto, o da soli, in azioni ed ETF dal proprio conto. Lezioni gratis e conto demo per chi comincia. Apertura prevista nel 2028.",
   },
   en: {
     title:
       "Plenaria · Learn to invest, on your own or with the people you love",
+    // For search results, which cut it at about 155 characters; social
+    // previews show the longer `description`.
+    summary:
+      "Learn to invest and decide together: in a group with a thesis, estimates and a vote, or alone, in stocks and ETFs. Free lessons. Opening planned for 2028.",
     description:
       "Plenaria is the place where you decide together and invest for real: in a group with a thesis, estimates and a vote, or on your own, in stocks and ETFs from your own account. Free lessons and a demo account for beginners. Opening planned for 2028.",
   },
   ro: {
     title:
       "Plenaria · Învață să investești, singur sau cu oamenii pe care îi iubești",
+    // For search results, which cut it at about 155 characters; social
+    // previews show the longer `description`.
+    summary:
+      "Învață să investești și decide împreună: în grup, cu teză, estimări și vot, sau singur, în acțiuni și ETF-uri. Lecții gratuite. Deschidere prevăzută în 2028.",
     description:
       "Plenaria este locul unde se decide împreună și se investește cu adevărat: în grup, cu teză, estimări și vot, sau singur, în acțiuni și ETF-uri din contul propriu. Lecții gratuite și cont demo pentru începători. Deschidere prevăzută în 2028.",
   },
@@ -167,13 +179,13 @@ const META = {
 export function createHomeMetadata(servedLang) {
   return (entity) => {
     const lang = entity?.lang ?? servedLang
-    const { title, description } = META[lang]
+    const { title, summary } = META[lang]
 
     return {
       title,
       lang,
       meta: {
-        description,
+        description: summary,
         ...socialMeta({
           ...META[servedLang],
           path: ROUTES.home[servedLang],
@@ -183,6 +195,7 @@ export function createHomeMetadata(servedLang) {
       head: pageHead({
         ...localizedHead("home", servedLang),
         ogAlternates: LANGS.filter((code) => code !== servedLang),
+        hasOrganization: true,
       }),
     }
   }

@@ -39,9 +39,16 @@ const TITLES = {
   ro: "Plenaria · Notă de confidențialitate",
 }
 
+const DESCRIPTIONS = {
+  it: "Come Plenaria tratta i dati della lista d'attesa, dell'intervista e dei contatti: quali dati raccoglie, perché, per quanto tempo e quali sono i tuoi diritti.",
+  en: "How Plenaria handles data from the waiting list, the interview and contacts: what it collects, why, for how long, and what your rights are.",
+  ro: "Cum tratează Plenaria datele din lista de așteptare, din interviu și din contacte: ce colectează, de ce, cât timp le păstrează și ce drepturi ai.",
+}
+
 /** @param {"en" | "it" | "ro"} lang */
 export const createPrivacyMetadata = (lang) => ({
   title: TITLES[lang],
   lang,
+  meta: { description: DESCRIPTIONS[lang] },
   head: pageHead(localizedHead("privacy", lang)),
 })

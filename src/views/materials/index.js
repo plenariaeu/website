@@ -3,32 +3,73 @@ import "@/styles/base.css"
 import { html } from "@inglorious/web"
 
 import { pageHead } from "@/common/head"
+import { localizedHead, ROUTES } from "@/common/routes"
 
 import styles from "./materials.module.css"
 
-const FOLDER = "/materiali-k4r8"
+const FOLDER = "/materials"
 const VERSION = "5.2"
 
-const SECTIONS = [
-  {
-    title: "English",
-    files: [
-      [
-        "Pitch deck",
-        `Plenaria_Pitch_deck_v${VERSION}_EN.pdf`,
-        "20 slides · PDF",
-      ],
-      ["One-pager", `Plenaria_One-pager_v${VERSION}_EN.pdf`, "1 page · PDF"],
-    ],
+// Each page lists the documents in its own language first.
+const FILES = {
+  en: [
+    ["Pitch deck", `Plenaria_Pitch_deck_v${VERSION}_EN.pdf`],
+    ["One-pager", `Plenaria_One-pager_v${VERSION}_EN.pdf`],
+  ],
+  it: [
+    ["Pitch deck", `Plenaria_Pitch_deck_v${VERSION}.pdf`],
+    ["One-pager", `Plenaria_One-pager_v${VERSION}.pdf`],
+  ],
+  ro: [
+    ["Pitch deck", `Plenaria_Pitch_deck_v${VERSION}_RO.pdf`],
+    ["One-pager", `Plenaria_One-pager_v${VERSION}_RO.pdf`],
+  ],
+}
+
+const DOC_LANGS = {
+  en: ["en", "it", "ro"],
+  it: ["it", "en", "ro"],
+  ro: ["ro", "en", "it"],
+}
+
+const TEXT = {
+  en: {
+    title: "Plenaria · Investor materials",
+    description: `Plenaria investor materials, version ${VERSION}: pitch deck and one-pager.`,
+    heading: "Thank you for your interest in Plenaria",
+    intro: `Here are our materials, version ${VERSION} (November 2026), in English, Italian and Romanian. Please treat them as confidential.`,
+    sections: { en: "English", it: "Italian", ro: "Romanian" },
+    info: { pitch: "20 slides · PDF", onePager: "1 page · PDF" },
+    download: "Download",
+    onRequest: "On request:",
+    onRequestText:
+      "financial model (monthly, three scenarios), cap table and white paper. Just reply and we will send them.",
   },
-  {
-    title: "Italiano",
-    files: [
-      ["Pitch deck", `Plenaria_Pitch_deck_v${VERSION}.pdf`, "20 slide · PDF"],
-      ["One-pager", `Plenaria_One-pager_v${VERSION}.pdf`, "1 pagina · PDF"],
-    ],
+  it: {
+    title: "Plenaria · Materiali per investitori",
+    description: `Materiali per investitori di Plenaria, versione ${VERSION}: pitch deck e one-pager.`,
+    heading: "Grazie per l'interesse in Plenaria",
+    intro: `Qui trovi i nostri materiali, versione ${VERSION} (novembre 2026), in italiano, inglese e rumeno. Ti chiediamo di trattarli come riservati.`,
+    sections: { en: "Inglese", it: "Italiano", ro: "Rumeno" },
+    info: { pitch: "20 slide · PDF", onePager: "1 pagina · PDF" },
+    download: "Scarica",
+    onRequest: "Su richiesta:",
+    onRequestText:
+      "modello finanziario (mensile, tre scenari), cap table e white paper. Basta rispondere e te li mandiamo.",
   },
-]
+  ro: {
+    title: "Plenaria · Materiale pentru investitori",
+    description: `Materialele Plenaria pentru investitori, versiunea ${VERSION}: pitch deck și one-pager.`,
+    heading: "Îți mulțumim pentru interesul față de Plenaria",
+    intro: `Aici găsești materialele noastre, versiunea ${VERSION} (noiembrie 2026), în română, engleză și italiană. Te rugăm să le tratezi ca fiind confidențiale.`,
+    sections: { en: "Engleză", it: "Italiană", ro: "Română" },
+    info: { pitch: "20 de slide-uri · PDF", onePager: "1 pagină · PDF" },
+    download: "Descarcă",
+    onRequest: "La cerere:",
+    onRequestText:
+      "modelul financiar (lunar, trei scenarii), cap table și white paper. Răspunde-ne și ți le trimitem.",
+  },
+}
 
 const DOWNLOAD_ICON = html`<svg
   viewBox="0 0 16 16"
@@ -47,76 +88,77 @@ const DOWNLOAD_ICON = html`<svg
 </svg>`
 
 /**
- * Investor materials, at an unlisted URL. The PDFs live in `public/materiali-k4r8/`;
+ * Investor materials, at an unlisted URL. The PDFs live in `public/materials/`;
  * links to them skip the client router, as they are files, not pages.
+ *
+ * @param {"en" | "it" | "ro"} lang
  */
-export const Materials = {
-  render() {
-    return html`<div class=${styles.materials}>
-      <header class=${styles.top}>
-        <div class=${styles.wrap}>
-          <a class=${styles.brand} href="https://www.plenaria.eu" data-external
-            >Plenaria</a
-          >
-          <h1>Thank you for your interest in Plenaria</h1>
-          <p>
-            Here are our materials, version ${VERSION} (November 2026). Please
-            treat them as confidential.
-          </p>
-          <p class=${styles.italian}>
-            Grazie per l'interesse: qui trovi i nostri materiali, versione
-            ${VERSION} (novembre 2026), in inglese e in italiano.
-          </p>
-        </div>
-      </header>
-      <main>
-        <div class=${styles.wrap}>
-          ${SECTIONS.map(
-            ({ title, files }) =>
-              html`<section>
-                <h2>${title}</h2>
-                <ul>
-                  ${files.map(
-                    ([name, file, info]) =>
-                      html`<li>
-                        <div>
+export function createMaterials(lang) {
+  return {
+    render() {
+      const t = TEXT[lang]
+      const info = [t.info.pitch, t.info.onePager]
+
+      return html`<div class=${styles.materials} lang=${lang}>
+        <header class=${styles.top}>
+          <div class=${styles.wrap}>
+            <a class=${styles.brand} href=${ROUTES.home[lang]}>Plenaria</a>
+            <h1>${t.heading}</h1>
+            <p>${t.intro}</p>
+          </div>
+        </header>
+        <main>
+          <div class=${styles.wrap}>
+            ${DOC_LANGS[lang].map(
+              (docLang) =>
+                html`<section>
+                  <h2>${t.sections[docLang]}</h2>
+                  <ul>
+                    ${FILES[docLang].map(
+                      ([name, file], i) =>
+                        html`<li>
+                          <div>
+                            <a
+                              class=${styles.title}
+                              href="${FOLDER}/${file}"
+                              data-external
+                              >${name}</a
+                            ><span class=${styles.meta}>${info[i]}</span>
+                          </div>
                           <a
-                            class=${styles.title}
+                            class=${styles.btn}
                             href="${FOLDER}/${file}"
-                            data-external
-                            >${name}</a
-                          ><span class=${styles.meta}>${info}</span>
-                        </div>
-                        <a class=${styles.btn} href="${FOLDER}/${file}" download
-                          >${DOWNLOAD_ICON}<span>Download</span></a
-                        >
-                      </li>`,
-                  )}
-                </ul>
-              </section>`,
-          )}
-          <p class=${styles.note}>
-            <strong>On request:</strong> financial model (monthly, three
-            scenarios), cap table and white paper. Just reply and we will send
-            them.<br />
-            Gualtiero Alberto Grimaldi, Founder &amp; CEO ·
-            <a href="mailto:gualtiero@plenaria.eu">gualtiero@plenaria.eu</a> ·
-            +39 342 1803694 ·
-            <a href="https://www.plenaria.eu" data-external>www.plenaria.eu</a>
-          </p>
-        </div>
-      </main>
-    </div>`
-  },
+                            download
+                            >${DOWNLOAD_ICON}<span>${t.download}</span></a
+                          >
+                        </li>`,
+                    )}
+                  </ul>
+                </section>`,
+            )}
+            <p class=${styles.note}>
+              <strong>${t.onRequest}</strong> ${t.onRequestText}<br />
+              Gualtiero Alberto Grimaldi, Founder &amp; CEO ·
+              <a href="mailto:gualtiero@plenaria.eu">gualtiero@plenaria.eu</a> ·
+              +39 342 1803694 ·
+              <a href="https://www.plenaria.eu" data-external
+                >www.plenaria.eu</a
+              >
+            </p>
+          </div>
+        </main>
+      </div>`
+    },
+  }
 }
 
-export const metadata = {
-  title: "Plenaria · Investor materials",
-  lang: "en",
+/** @param {"en" | "it" | "ro"} lang */
+export const createMaterialsMetadata = (lang) => ({
+  title: TEXT[lang].title,
+  lang,
   meta: {
     robots: "noindex, nofollow",
-    description:
-      "Plenaria investor materials, version 5.2: pitch deck and one-pager.",
+    description: TEXT[lang].description,
   },
-  head: pageHead(),
-}
+  head: pageHead(localizedHead("materials", lang)),
+})

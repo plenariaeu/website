@@ -31,7 +31,7 @@ const T = {
     partner:
       "Vieni da {nome}? Ecco il codice da inserire su {nome} per ricevere i punti:",
     copyCode: "Copia codice",
-    link: "www.plenaria.eu/it/intervista?da=passaparola",
+    link: "www.plenaria.eu/it/interview?da=passaparola",
     copyLink: "Copia link",
     copied: "Copiato",
     cta: "Ora che hai risposto possiamo dirtelo: stiamo costruendo Plenaria, il posto dove si decide insieme e si investe davvero: in gruppo con un metodo, oppure da soli, in azioni ed ETF dal proprio conto. Chi comincia da zero ci arriva con lezioni brevi e un portafoglio di prova. Se hai lasciato email o telefono, ti ricontatteremo per i vantaggi riservati a chi ha completato l'intervista. L'apertura è prevista nel 2028: iscriviti alla lista d'attesa e ti avvisiamo quando aprono registrazione e lezioni.",
@@ -46,7 +46,7 @@ const T = {
     partner:
       "Vii de pe {nome}? Acesta este codul pe care îl introduci pe {nome} ca să primești punctele:",
     copyCode: "Copiază codul",
-    link: "www.plenaria.eu/ro/interviu?da=passaparola",
+    link: "www.plenaria.eu/ro/interview?da=passaparola",
     copyLink: "Copiază linkul",
     copied: "Copiat",
     cta: "Acum că ai răspuns, îți putem spune: construim Plenaria, locul unde se decide împreună și se investește cu adevărat: în grup, cu o metodă, sau pe cont propriu, în acțiuni și ETF-uri din contul propriu. Cei care încep de la zero ajung acolo cu lecții scurte și un portofoliu de probă. Dacă ne-ai lăsat e-mailul sau telefonul, te vom contacta pentru avantajele rezervate celor care au completat interviul. Deschiderea este prevăzută pentru 2028: înscrie-te pe lista de așteptare și te anunțăm când se deschid înregistrarea și lecțiile.",
