@@ -32,11 +32,11 @@
     "@lit-labs/ssr": "^4.1.0",
     "eslint": "^10.13.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.9.10",
     "serve": "^14.2.6"
   },
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">= 26"
   },
