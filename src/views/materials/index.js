@@ -10,7 +10,7 @@ import { THEME } from "@/common/theme"
 import styles from "./materials.module.css"
 
 const FOLDER = "/materials"
-const VERSION = "5.2"
+const VERSION = "5.3"
 
 // Each page lists the documents in its own language first.
 const FILES = {
@@ -39,7 +39,7 @@ const TEXT = {
     title: "Plenaria · Investor materials",
     description: `Plenaria investor materials, version ${VERSION}: pitch deck and one-pager.`,
     heading: "Thank you for your interest in Plenaria",
-    intro: `Here are our materials, version ${VERSION} (November 2026), in English, Italian and Romanian. Please treat them as confidential.`,
+    intro: `Here are our materials, version ${VERSION} (December 2026), in English, Italian and Romanian. Please treat them as confidential.`,
     sections: { en: "English", it: "Italian", ro: "Romanian" },
     info: { pitch: "20 slides · PDF", onePager: "1 page · PDF" },
     download: "Download",
@@ -51,7 +51,7 @@ const TEXT = {
     title: "Plenaria · Materiali per investitori",
     description: `Materiali per investitori di Plenaria, versione ${VERSION}: pitch deck e one-pager.`,
     heading: "Grazie per l'interesse in Plenaria",
-    intro: `Qui trovi i nostri materiali, versione ${VERSION} (novembre 2026), in italiano, inglese e rumeno. Ti chiediamo di trattarli come riservati.`,
+    intro: `Qui trovi i nostri materiali, versione ${VERSION} (dicembre 2026), in italiano, inglese e rumeno. Ti chiediamo di trattarli come riservati.`,
     sections: { en: "Inglese", it: "Italiano", ro: "Rumeno" },
     info: { pitch: "20 slide · PDF", onePager: "1 pagina · PDF" },
     download: "Scarica",
@@ -63,7 +63,7 @@ const TEXT = {
     title: "Plenaria · Materiale pentru investitori",
     description: `Materialele Plenaria pentru investitori, versiunea ${VERSION}: pitch deck și one-pager.`,
     heading: "Îți mulțumim pentru interesul față de Plenaria",
-    intro: `Aici găsești materialele noastre, versiunea ${VERSION} (noiembrie 2026), în română, engleză și italiană. Te rugăm să le tratezi ca fiind confidențiale.`,
+    intro: `Aici găsești materialele noastre, versiunea ${VERSION} (decembrie 2026), în română, engleză și italiană. Te rugăm să le tratezi ca fiind confidențiale.`,
     sections: { en: "Engleză", it: "Italiană", ro: "Română" },
     info: { pitch: "20 de slide-uri · PDF", onePager: "1 pagină · PDF" },
     download: "Descarcă",
