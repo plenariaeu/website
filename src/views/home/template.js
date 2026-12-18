@@ -782,9 +782,9 @@ export const template = {
           "Co-fondator și CTO",
         ),
         bio: t(
-          "More than 18 years as a tech lead and software architect: he has led development teams for Tetra Pak, BAT and Heineken with Reply, and the mobile projects at Seat Pagine Gialle. MSc in Computer Engineering from Roma Tre University. Leads Plenaria's technology.",
-          "Oltre 18 anni da tech lead e architetto software: ha guidato team di sviluppo per Tetra Pak, BAT e Heineken con Reply e i progetti mobile di Seat Pagine Gialle. Laurea magistrale in Ingegneria informatica all'Università Roma Tre. Guida la tecnologia di Plenaria.",
-          "Peste 18 ani ca tech lead și arhitect software: a condus echipe de dezvoltare pentru Tetra Pak, BAT și Heineken cu Reply și proiectele mobile ale Seat Pagine Gialle. Master în Ingineria Calculatoarelor la Universitatea Roma Tre. Conduce tehnologia Plenaria.",
+          "A software architect for more than 19 years, across large companies such as Tetra Pak and BAT, where he led frontend teams, and startups, which he has mentored since 2017 at the European Innovation Academy. He wrote Inglorious Web, the open-source framework Plenaria's app is built on. MSc in Computer Engineering from Roma Tre University.",
+          "Software architect da oltre 19 anni, tra grandi aziende come Tetra Pak e BAT, dove ha guidato team frontend, e startup, che segue dal 2017 come mentore alla European Innovation Academy. Ha scritto Inglorious Web, il framework open source su cui è costruita l'app di Plenaria. Laurea magistrale in Ingegneria informatica all'Università Roma Tre.",
+          "Arhitect software de peste 19 ani, între companii mari precum Tetra Pak și BAT, unde a condus echipe frontend, și startup-uri, pe care le îndrumă ca mentor din 2017 la European Innovation Academy. A scris Inglorious Web, framework-ul open source pe care este construită aplicația Plenaria. Master în Ingineria Calculatoarelor la Universitatea Roma Tre.",
         ),
       },
     ]
