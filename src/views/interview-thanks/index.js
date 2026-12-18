@@ -102,7 +102,9 @@ export const InterviewThanks = {
           partner
             ? SoloPage.renderShare({
                 isCode: true,
-                text: t.partner.split("{nome}").join(partner.name),
+                text:
+                  partner.text?.[lang] ??
+                  t.partner.split("{nome}").join(partner.name),
                 value: partner.code,
                 label: copiedKey === "code" ? t.copied : t.copyCode,
                 onClick: () => api.notify(`#${id}:codeCopy`),
