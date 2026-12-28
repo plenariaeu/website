@@ -17,9 +17,9 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@inglorious/ssx": "^2.8.1",
+    "@inglorious/ssx": "^2.8.2",
     "@inglorious/store": "^12.11.1",
-    "@inglorious/ui": "^9.22.2",
+    "@inglorious/ui": "^10.1.0",
     "@inglorious/web": "^6.35.0",
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.12.0",
