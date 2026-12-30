@@ -16,6 +16,7 @@ export const ROUTES = {
   waitlist: localize("/waitlist/"),
   waitlistThanks: localize("/thanks/"),
   privacy: localize("/privacy/"),
+  privacyApp: localize("/privacy/app/"),
   interview: localize("/interview/"),
   interviewThanks: localize("/interview/thanks/"),
   materials: localize("/materials/"),

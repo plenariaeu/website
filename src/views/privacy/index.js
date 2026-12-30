@@ -1,33 +1,17 @@
-import { html } from "@inglorious/web"
-
 import { pageHead } from "@/common/head"
 import { ROUTES } from "@/common/routes"
-import { SoloPage } from "@/common/solo-page"
 
 import { NOTICE } from "./notice.js"
-import styles from "./privacy.module.css"
+import { NoticePage } from "./notice-page.js"
 
 /**
- * The privacy notice.
+ * The privacy notice of the site; the app has its own, see `app.js`.
  * SSX publishes it in every language and sets `entity.locale`.
  */
 export const Privacy = {
   render(entity) {
-    const lang = entity.locale
-    const { title, updated, sections } = NOTICE[lang]
-
-    return SoloPage.render({
-      lang,
-      content: html`<article class=${styles.doc}>
-        <h1>${title}</h1>
-        <p class=${styles.updated}>${updated}</p>
-        ${sections.map(
-          ({ heading, paragraphs }) =>
-            html`<h2>${heading}</h2>
-              ${paragraphs.map((paragraph) => html`<p>${paragraph}</p>`)}`,
-        )}
-      </article>`,
-    })
+    const { locale: lang } = entity
+    return NoticePage.render({ lang, notice: NOTICE[lang] })
   },
 }
 
