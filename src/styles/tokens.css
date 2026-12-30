@@ -7,6 +7,7 @@
   --seat-yes: #2a78d6;
   --seat-no: #b9c6dd;
   --seat-hidden: #3a4d75;
+  --seat-free: #8296b8; /* hollow seats on the page background */
   --navy-line: #2a3b60;
   --bg: #f4f6f9;
   --surface: #ffffff;
@@ -36,6 +37,7 @@
     --on-navy-soft: #b9c6dd;
     --seat-yes: #3d8be6;
     --seat-no: #b9c6dd;
+    --seat-free: #5f7296;
     --bg: #0b1220;
     --surface: #121b2e;
     --fg: #e7ecf4;
@@ -55,6 +57,7 @@
   --on-navy-soft: #b9c6dd;
   --seat-yes: #3d8be6;
   --seat-no: #b9c6dd;
+  --seat-free: #5f7296;
   --bg: #0b1220;
   --surface: #121b2e;
   --fg: #e7ecf4;

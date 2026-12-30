@@ -1,0 +1,25 @@
+/* Rows and blocks of seats, outside the hemicycle. */
+.row {
+  display: block;
+  height: 18px;
+  width: auto;
+  flex: none;
+  align-self: flex-start;
+}
+.share {
+  display: block;
+  width: 100%;
+  height: 48px; /* the same in every column, so that the figures line up */
+  margin-bottom: 6px;
+}
+.taken {
+  fill: var(--seat-yes);
+}
+.free {
+  fill: none;
+  stroke: var(--seat-free);
+  stroke-width: 1.2;
+}
+.empty {
+  fill: var(--line);
+}

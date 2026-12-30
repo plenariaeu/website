@@ -4,22 +4,23 @@ import styles from "./hemicycle.module.css"
 
 // Three sectors of seats around the presiding desk, with aisles of the same
 // width all the way out between them. Rows hold more seats the farther they are
-// from the desk: 3, 4, 5 and 6 per sector.
+// from the desk: 2, 3, 4 and 5 per sector, 42 in all, within the 50 members a
+// group can have. The radii keep the seats of every row equally far apart.
 const SECTORS = 3
 const AISLES = 2
 const ROWS = [
-  { radius: 70, seats: 3 },
-  { radius: 100, seats: 4 },
-  { radius: 130, seats: 5 },
-  { radius: 160, seats: 6 },
+  { radius: 62, seats: 2 },
+  { radius: 94, seats: 3 },
+  { radius: 126, seats: 4 },
+  { radius: 158, seats: 5 },
 ]
-const AISLE = 40 // between the centres of the seats on either side
+const AISLE = 46 // between the centres of the seats on either side
 const ARC_GAP = 1 // a row of n seats spans its arc in n - 1 steps
 const CX = 180
 const CY = 185
-const R = 8
+const R = 9
 const ABSENT_R = 3
-const NO_R = 6.75 // hollow seats: with their stroke, as wide as the filled ones
+const NO_R = 7.75 // hollow seats: with their stroke, as wide as the filled ones
 const DECIMALS = 1
 
 // Seats fill from the left (π) to the right (0), and from the desk out where
@@ -38,8 +39,8 @@ const POSITIONS = ROWS.flatMap(({ radius: r, seats }) => {
 }).sort((p, q) => q.a - p.a || p.r - q.r)
 
 export const SEAT_COUNT = POSITIONS.length
-const YES = 34
-const NO = 14 // the remaining 6 did not vote
+const YES = 26
+const NO = 11 // the remaining 5 did not vote
 const VOTERS = YES + NO
 
 const SEATS = POSITIONS.map((seat, i) => ({

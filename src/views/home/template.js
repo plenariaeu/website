@@ -17,6 +17,7 @@ import { WaitlistForm } from "@/common/waitlist-form"
 
 import { Hemicycle } from "./hemicycle.js"
 import styles from "./home.module.css"
+import { Seats } from "./seats.js"
 
 export const CONTACT_EMAIL = "gualtiero@plenaria.eu"
 const PHONE = "+393391253684"
@@ -37,6 +38,16 @@ const mailLink = (address, className, label = encodeEntities(address)) =>
   unsafeHTML(
     `<a class="${className}" href="${encodeEntities(`mailto:${address}`)}">${label}</a>`,
   )
+
+// The shares in the problem section, in percent.
+const SHARES = { deposits: 70, literacy: 18, poorerHalf: 7.2 }
+
+// The example group in the rules: with eight seats, every majority is a whole
+// number of votes.
+const GROUP = 8
+const ONE_SEAT = 1
+const SIMPLE_MAJORITY = 5
+const THREE_QUARTERS = 6
 
 const PHONE_ICON = html`<svg
   viewBox="0 0 24 24"
@@ -233,16 +244,23 @@ export const template = {
     </section>`
   },
 
-  // Steps marked `isVote` are highlighted: the vote, or where learning happens.
+  // Each step fills one more seat. Steps marked `isVote` are highlighted: the
+  // vote, or where learning happens.
   renderSteps(steps) {
     return html`<ol class=${styles.steps}>
-      ${steps.map(
-        ([title, text, isVote]) =>
-          html`<li class=${isVote ? styles.vote : ""}>
-            <h3>${title}</h3>
-            <p>${text}</p>
-          </li>`,
-      )}
+      ${steps.map(([title, text, isVote], i) => {
+        const taken = i + ONE_SEAT
+
+        return html`<li class=${isVote ? styles.vote : ""}>
+          ${Seats.renderRow({
+            total: steps.length,
+            taken,
+            label: `${taken} / ${steps.length}`,
+          })}
+          <h3>${title}</h3>
+          <p>${text}</p>
+        </li>`
+      })}
     </ol>`
   },
 
@@ -261,6 +279,7 @@ export const template = {
     const t = tr(lang)
     const stats = [
       [
+        SHARES.deposits,
         "~70%",
         t(
           "of the €10 trillion of European household savings sits in bank deposits",
@@ -269,6 +288,7 @@ export const template = {
         ),
       ],
       [
+        SHARES.literacy,
         "18%",
         t(
           "of European citizens have a high level of financial literacy",
@@ -277,6 +297,7 @@ export const template = {
         ),
       ],
       [
+        SHARES.poorerHalf,
         t("7.2%", "7,2%", "7,2%"),
         t(
           "of wealth goes to the less wealthy half of Italian households: almost only a home and a current account",
@@ -305,8 +326,9 @@ export const template = {
         </p>
         <div class=${styles.stats}>
           ${stats.map(
-            ([num, text]) =>
+            ([percent, num, text]) =>
               html`<div class=${styles.stat}>
+                ${Seats.renderShare(percent)}
                 <span class=${styles.statNum}>${num}</span
                 ><span class=${styles.statTxt}>${text}</span>
               </div>`,
@@ -577,6 +599,18 @@ export const template = {
     })
   },
 
+  /** How many seats of the example group each case takes. */
+  renderTally(cases) {
+    return html`<ul class=${styles.tally}>
+      ${cases.map(
+        ([taken, text]) =>
+          html`<li>
+            ${Seats.renderRow({ total: GROUP, taken })}<span>${text}</span>
+          </li>`,
+      )}
+    </ul>`
+  },
+
   renderRules({ lang }) {
     const t = tr(lang)
     const rules = [
@@ -611,6 +645,14 @@ export const template = {
           "Li sceglie il gruppo (maggioranza semplice, al 75% o unanimità), insieme al limite mensile di proposte e alle regole di uscita.",
           "Le alege grupul (majoritate simplă, de 75% sau unanimitate), împreună cu limita lunară de propuneri și regulile de ieșire.",
         ),
+        [
+          [
+            SIMPLE_MAJORITY,
+            t("Simple majority", "Maggioranza semplice", "Majoritate simplă"),
+          ],
+          [THREE_QUARTERS, "75%"],
+          [GROUP, t("Unanimity", "Unanimità", "Unanimitate")],
+        ],
       ],
       [
         t(
@@ -665,10 +707,11 @@ export const template = {
           columns: columns("18rem"),
           gap: "none",
           children: rules.map(
-            ([title, text]) =>
+            ([title, text, tally]) =>
               html`<div class=${styles.rule}>
                 <h3>${title}</h3>
                 <p>${text}</p>
+                ${tally ? this.renderTally(tally) : ""}
               </div>`,
           ),
         })}`,
