@@ -18,7 +18,7 @@ export const APP_NOTICE = {
         paragraphs: [
           "For your account: name, email, country, language, your statement that you are at least 18, when you confirmed you had read this notice and, if you give it, your optional consent. Your password is only stored in encrypted form. If you use a passkey, we keep its public key: your fingerprint and face stay on your device.",
           "For what you do in groups: the groups you belong to, your theses, estimates, comments, chat messages, votes and simulated orders, with date and time.",
-          "If you turn on notifications, the device identifier needed to send them. Our providers also record technical data, such as the IP address, to run and protect the service.",
+          "The list of your notifications in the app and whether you have read them, for 90 days. If you turn on notifications on your device, also the identifier needed to send them. Our providers also record technical data, such as the IP address, to run and protect the service.",
           "The money is pretend: we do not ask for documents, bank details, wealth or other data about your finances. Please don't write them in the chats either.",
         ],
       },
@@ -102,7 +102,7 @@ export const APP_NOTICE = {
         paragraphs: [
           "Per l'account: nome, email, paese, lingua, la dichiarazione di avere almeno 18 anni, quando hai confermato di aver letto questa informativa e, se lo dai, il consenso facoltativo. La password è conservata solo in forma cifrata. Se usi una passkey, ne conserviamo la chiave pubblica: impronta e volto restano sul tuo dispositivo.",
           "Per l'attività nei gruppi: i gruppi di cui fai parte, le tesi, le stime, i commenti, i messaggi in chat, i voti e gli ordini simulati, con data e ora.",
-          "Se attivi le notifiche, l'identificativo del dispositivo che serve a inviarle. I nostri fornitori registrano anche dati tecnici, come l'indirizzo IP, per far funzionare e proteggere il servizio.",
+          "L'elenco delle tue notifiche nell'app e se le hai lette, per 90 giorni. Se attivi le notifiche sul dispositivo, anche l'identificativo che serve a inviarle. I nostri fornitori registrano anche dati tecnici, come l'indirizzo IP, per far funzionare e proteggere il servizio.",
           "Il denaro è finto: non chiediamo documenti, IBAN, patrimonio o altri dati sulla tua situazione finanziaria. Ti chiediamo di non scriverli nemmeno nelle chat.",
         ],
       },
@@ -186,7 +186,7 @@ export const APP_NOTICE = {
         paragraphs: [
           "Pentru cont: numele, adresa de e-mail, țara, limba, declarația că ai cel puțin 18 ani, momentul în care ai confirmat că ai citit această notă și, dacă îl dai, consimțământul opțional. Parola este păstrată doar în formă criptată. Dacă folosești un passkey, îi păstrăm cheia publică: amprenta și fața rămân pe dispozitivul tău.",
           "Pentru activitatea în grupuri: grupurile din care faci parte, tezele, estimările, comentariile, mesajele din chat, voturile și ordinele simulate, cu data și ora.",
-          "Dacă activezi notificările, identificatorul dispozitivului necesar pentru a le trimite. Furnizorii noștri înregistrează și date tehnice, cum ar fi adresa IP, pentru a face serviciul să funcționeze și a-l proteja.",
+          "Lista notificărilor tale din aplicație și dacă le-ai citit, timp de 90 de zile. Dacă activezi notificările pe dispozitiv, și identificatorul necesar pentru a le trimite. Furnizorii noștri înregistrează și date tehnice, cum ar fi adresa IP, pentru a face serviciul să funcționeze și a-l proteja.",
           "Banii sunt fictivi: nu cerem documente, IBAN, avere sau alte date despre situația ta financiară. Te rugăm să nu le scrii nici în chat.",
         ],
       },
